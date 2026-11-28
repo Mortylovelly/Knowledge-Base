@@ -9,5 +9,5 @@
 
 Последняя выпущенная и проверенная CI версия: 0.7.0 (runtime JFR failure found)\nВ разработке: 0.7.1 (JFR export fix; CI pending)
 Minecraft: 1.20.1 Fabric / Java 17
-0.7.0 GitHub Actions run #22 / ID 46179917600: success; first user runtime test found both JFR outputs empty.\n0.7.1 GitHub Actions run #29 / ID 46182513044: in progress at note time.
+0.7.0 GitHub Actions run #22 / ID 46179917600: success; first user runtime test found both JFR outputs empty.\n0.7.1 GitHub Actions run #29 / ID 46182513044: failed compileJava due to literal escaped newlines in report-label code; corrected in later commits.\nLatest corrected source run #34 / ID 46182672151: in progress.
 Runtime test в полном модпаке: pending
