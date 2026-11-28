@@ -22,8 +22,49 @@
 - Branch: main
 - Mod ID: optimizationfix
 - Display name: Optimization Fix
-- Current version: 0.6.0
-- Current HEAD (2026-11-28): a15a4e39264423cf8b5555d522b39edfe7796349
+- Current source version: 0.7.1 (JFR persistence fix in CI; not yet released or runtime-verified)
+- Previous documented 0.6.0 HEAD: a15a4e39264423cf8b5555d522b39edfe7796349\n- 0.7.0 runtime-tested jar: optimization-fix-0.7.0.jar; GitHub Actions run #22 / ID 46179917600 succeeded, but first full-modpack test found empty JFR outputs.\n- 0.7.1 source work: JFR exporter fallback and Java 17 integration test; CI run #29 / ID 46182513044 was in progress when recorded. Update exact HEAD and CI status after workflow completion.
+
+## 0.7.1 — исправление сохранения JFR (в разработке)
+
+Первый тест в полном пользовательском модпаке 28.11.2026 выявил блокирующую ошибку: оба режима профайлера стартовали, но создавали JFR файлы размером 0 байт. Анализатор падал на чтении RecordingFile с сообщением "Not a valid Flight Recorder file. File length is only 0 bytes." Это зафиксировано в отдельном подробном отчёте: [первый runtime-тест](tests/2026-11-28-first-modpack-runtime-test.md).
+
+Изменения в исходниках 0.7.1:
+- JFR recording во время активной записи теперь использует bounded in-memory режим с maxSize 128 MiB вместо внешнего JFR disk repository.
+- Перед остановкой и после остановки записываются state и repository size.
+- Экспорт сначала вызывает Recording.dump; если файл отсутствует/пустой, выполняется fallback через Recording.getStream(null, null).
+- Пустой результат удаляется и не передаётся в RecordingFile. При неудаче обоих способов выбрасывается IOException с подробными размерами и suppressed causes.
+- Добавлен Java 17 JFR integration test: запускает короткую запись ThreadAllocationStatistics, экспортирует файл, проверяет ненулевой размер и читает все события через RecordingFile.
+- Stats больше не выводит устаревшие статические строки report version v0.3.0; выводится фактическая версия установленного mod jar.
+
+Профиль по-прежнему ручной, с лимитом 128 MiB и ограничением длительности. Временная память профайлера в in-memory режиме может достигать установленного лимита; профилирование не предназначено для benchmark FPS/TPS.
+
+Статус: CI для 0.7.1 должен быть успешным до выдачи JAR; даже успешный CI не заменяет повторный тест в полном модпаке. Не считать 0.7.1 выпущенной/проверенной, пока workflow и реальный JFR файл не подтверждены.
+
+## Первый runtime-тест полного модпака — 28.11.2026
+
+Сырые данные и интерпретация: [подробный отчёт](tests/2026-11-28-first-modpack-runtime-test.md).
+
+Зафиксировано из загруженного архива:
+- Loaded jar: optimization-fix-0.7.0.jar.
+- Allocation JFR и retained JFR оба имели размер 0 bytes; оба анализа завершились IOException в RecordingFile.initialize / JfrMemoryProfiler.analyze.
+- Два stats snapshots: heap used 7.90 GiB и 8.35 GiB; max heap 12.97 GiB; physical RAM used 87.4–87.5%; free physical RAM 3.97–3.94 GiB.
+- JVM process committed virtual memory 18.67–18.79 GiB; не является Windows Working Set/RSS.
+- Approximate Java allocation rate 473.16–507.56 MiB/s; это HotSpot thread allocation counters, не class profiler.
+- 159–160 live Java threads; G1; GC total 314–318 collections, 7,112–7,165 ms. В этих snapshots old-gen collection не отображалась; old gen used 7.06 GiB.
+- Loaded chunks: Overworld 3,362; Nether 2,809; total 6,171; End and Big Globe hyperspace 0.
+- Overworld minY=-160, maxYExclusive=1504, 104 sections/chunk. Nether minY=0, maxYExclusive=512, 32 sections/chunk.
+- NBT string preFactoryHits / wrapperAllocationsAvoided 8,614,498; estimated duplicate object graph 789.27 MiB cumulative approximation, not measured RAM freed.
+- ModernFix 5.25.2+mc1.20.1 enabled nbt_memory_usage=true; duplicate Optimization Fix compound key/map mixins correctly suppressed; corresponding counters remained 0.
+- JVM UseStringDeduplication=false; NativeMemoryTracking=off.
+- Detected: FerriteCore 6.0.1, C2ME 0.2.0+alpha.11.18, DistantHorizons 3.2.0-b, BigGlobe 5.3.2.
+
+Не делать следующих выводов:
+- +0.45 GiB heap за 32 секунды не доказывает memory leak.
+- 87.5% physical RAM нельзя приписать Minecraft только по этим данным.
+- loadedChunkSectionSlots — не точное число реально выделенных секций.
+- NBT estimated bytes — не измеренная экономия текущего heap/RAM.
+- JFR профили не содержат пригодных данных, поэтому top allocation classes/sites и retained class census неизвестны.
 
 ## Реализовано в 0.6.0 — GC Heap Usage Trend
 
