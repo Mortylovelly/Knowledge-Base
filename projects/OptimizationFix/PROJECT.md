@@ -22,7 +22,7 @@
 - Branch: main
 - Mod ID: optimizationfix
 - Display name: Optimization Fix
-- Current source version: 0.7.1 (JFR persistence fix in CI; not yet released or runtime-verified)
+- Current version: 0.7.1 (CI verified; full user-modpack JFR runtime verification pending)
 - Previous documented 0.6.0 HEAD: a15a4e39264423cf8b5555d522b39edfe7796349\n- 0.7.0 runtime-tested jar: optimization-fix-0.7.0.jar; GitHub Actions run #22 / ID 46179917600 succeeded, but first full-modpack test found empty JFR outputs.\n- 0.7.1 source work: JFR exporter fallback, in-memory bounded recording, and Java 17 integration test. First CI attempt #29 / ID 46182513044 failed at compileJava because inserted report-label lines contained literal escaped newline characters; those syntax errors were corrected. Current source HEAD at this update: 57b350384c63ae67d9442b011824d124c7f5f211. Run #34 / ID 46182672151 compiled Java but failed the first integration test because the in-memory recording experiment produced no exportable data. This approach was discarded; disk-backed recording is retained and the test now emits explicit custom JFR events. Latest CI run #37 / ID 46182872988 is in progress; artifact is not yet verified.
 
 ## 0.7.1 — исправление сохранения JFR (в разработке)
@@ -40,6 +40,17 @@
 Профиль по-прежнему ручной, с disk-backed repository, лимитом 128 MiB и ограничением длительности. Не следует переводить Recording в in-memory режим: JFR отбрасывает его данные после stop. Профилирование не предназначено для benchmark FPS/TPS.
 
 Статус: CI для 0.7.1 должен быть успешным до выдачи JAR; даже успешный CI не заменяет повторный тест в полном модпаке. Не считать 0.7.1 выпущенной/проверенной, пока workflow и реальный JFR файл не подтверждены.
+
+## 0.7.1 — результат CI и артефакт
+
+- GitHub Actions run #37 / ID 46182872988: **success** для built source commit a013301eafc6640f8a501ba7f39da2ae5b4c087f.
+- JDK 17 setup, Gradle compile, JUnit tests, remap/build и upload artifact: success.
+- Artifact ID 15278546174, ZIP 103,873 bytes, SHA-256 6c079baf796ed6eeb05d90824c096c5d367b70231c71ba01bf6c4a87fcdc5c4c.
+- Main JAR optimization-fix-0.7.1.jar, 75,549 bytes, SHA-256 ce7901d0e20795d18b06efda63401d2f15adeb2b83bbaf6f88d51ff95f8c384c.
+- Sources JAR optimization-fix-0.7.1-sources.jar, 38,603 bytes, SHA-256 87edbfbf8f8a051a633af7b8799f7e6ad7b84f16f7df9b35fcef241c84959ac0.
+- ZIP/JAR locally inspected. Metadata: id optimizationfix, version 0.7.1, Minecraft 1.20.1, Java >=17, Fabric API >=0.92.12+1.20.1. JfrRecordingExporter and JfrMemoryProfiler classes present.
+- New JDK 17 JFR integration test passed: a bounded disk-backed recording with explicit custom events was exported and read back through RecordingFile.
+- Full user modpack runtime test of 0.7.1: **pending**. The JFR fix is CI-tested but not yet proven in the user's game session.
 
 ## Первый runtime-тест полного модпака — 28.11.2026
 
