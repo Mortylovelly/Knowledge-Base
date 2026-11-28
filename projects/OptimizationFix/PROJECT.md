@@ -23,21 +23,21 @@
 - Mod ID: optimizationfix
 - Display name: Optimization Fix
 - Current source version: 0.7.1 (JFR persistence fix in CI; not yet released or runtime-verified)
-- Previous documented 0.6.0 HEAD: a15a4e39264423cf8b5555d522b39edfe7796349\n- 0.7.0 runtime-tested jar: optimization-fix-0.7.0.jar; GitHub Actions run #22 / ID 46179917600 succeeded, but first full-modpack test found empty JFR outputs.\n- 0.7.1 source work: JFR exporter fallback, in-memory bounded recording, and Java 17 integration test. First CI attempt #29 / ID 46182513044 failed at compileJava because inserted report-label lines contained literal escaped newline characters; those syntax errors were corrected. Current source HEAD at this update: 57b350384c63ae67d9442b011824d124c7f5f211. Latest CI run #34 / ID 46182672151 is building this corrected source; artifact is not yet verified.
+- Previous documented 0.6.0 HEAD: a15a4e39264423cf8b5555d522b39edfe7796349\n- 0.7.0 runtime-tested jar: optimization-fix-0.7.0.jar; GitHub Actions run #22 / ID 46179917600 succeeded, but first full-modpack test found empty JFR outputs.\n- 0.7.1 source work: JFR exporter fallback, in-memory bounded recording, and Java 17 integration test. First CI attempt #29 / ID 46182513044 failed at compileJava because inserted report-label lines contained literal escaped newline characters; those syntax errors were corrected. Current source HEAD at this update: 57b350384c63ae67d9442b011824d124c7f5f211. Run #34 / ID 46182672151 compiled Java but failed the first integration test because the in-memory recording experiment produced no exportable data. This approach was discarded; disk-backed recording is retained and the test now emits explicit custom JFR events. Latest CI run #37 / ID 46182872988 is in progress; artifact is not yet verified.
 
 ## 0.7.1 — исправление сохранения JFR (в разработке)
 
 Первый тест в полном пользовательском модпаке 28.11.2026 выявил блокирующую ошибку: оба режима профайлера стартовали, но создавали JFR файлы размером 0 байт. Анализатор падал на чтении RecordingFile с сообщением "Not a valid Flight Recorder file. File length is only 0 bytes." Это зафиксировано в отдельном подробном отчёте: [первый runtime-тест](tests/2026-11-28-first-modpack-runtime-test.md).
 
 Изменения в исходниках 0.7.1:
-- JFR recording во время активной записи теперь использует bounded in-memory режим с maxSize 128 MiB вместо внешнего JFR disk repository.
+- JFR recording остаётся disk-backed: проверка JDK показала, что in-memory Recording (setToDisk(false)) теряет данные после stop и не может быть экспортирован. Сохранён disk persistence с прежними ограничениями maxSize 128 MiB и maxAge.
 - Перед остановкой и после остановки записываются state и repository size.
 - Экспорт сначала вызывает Recording.dump; если файл отсутствует/пустой, выполняется fallback через Recording.getStream(null, null).
 - Пустой результат удаляется и не передаётся в RecordingFile. При неудаче обоих способов выбрасывается IOException с подробными размерами и suppressed causes.
-- Добавлен Java 17 JFR integration test: запускает короткую запись ThreadAllocationStatistics, экспортирует файл, проверяет ненулевой размер и читает все события через RecordingFile.
+- Добавлен Java 17 JFR integration test с явно отправляемыми пользовательскими JFR событиями: экспортирует файл, проверяет ненулевой размер и читает события через RecordingFile.
 - Stats больше не выводит устаревшие статические строки report version v0.3.0; выводится фактическая версия установленного mod jar.
 
-Профиль по-прежнему ручной, с лимитом 128 MiB и ограничением длительности. Временная память профайлера в in-memory режиме может достигать установленного лимита; профилирование не предназначено для benchmark FPS/TPS.
+Профиль по-прежнему ручной, с disk-backed repository, лимитом 128 MiB и ограничением длительности. Не следует переводить Recording в in-memory режим: JFR отбрасывает его данные после stop. Профилирование не предназначено для benchmark FPS/TPS.
 
 Статус: CI для 0.7.1 должен быть успешным до выдачи JAR; даже успешный CI не заменяет повторный тест в полном модпаке. Не считать 0.7.1 выпущенной/проверенной, пока workflow и реальный JFR файл не подтверждены.
 
