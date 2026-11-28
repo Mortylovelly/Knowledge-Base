@@ -176,3 +176,17 @@ Although the log's loaded JAR is 0.7.0, the /optimizationfix stats chat report b
 6. Only after valid JFR files are available, analyze allocation hot classes/sites and retained class snapshots. Use evidence to select safe targeted optimizations.
 7. Run controlled A/B comparisons with same world, location/route, chunk load, player activity, JVM arguments, mod list and test duration. Compare heap after comparable GC patterns, physical RAM/working set, GC pause/time, allocation rate, and TPS/FPS separately.
 8. Do not add broad cache clearing, forced GC, chunk unloads, view-distance changes, or edits to other mods' private caches as a speculative memory fix.
+
+
+## 9. Follow-up implementation after this test
+
+Optimization Fix 0.7.1 was built after the original 0.7.0 test:
+- GitHub Actions run #37 / ID 46182872988 succeeded on JDK 17, including the new JFR exporter integration test.
+- The recording remains disk-backed. A local JDK API check established that setToDisk(false) in-memory recordings discard data after stop and cannot be exported; that attempted approach was removed.
+- Export now logs state/repository sizes, uses Recording.dump first, falls back to Recording.getStream if the dump is empty, verifies non-zero bytes, and rejects empty files before parsing.
+- The integration test emits explicit custom JFR events and verifies that the exported recording can be read by RecordingFile.
+- Stats now display the actual mod version.
+
+Artifact: optimization-fix-0.7.1.jar, 75,549 bytes, SHA-256 ce7901d0e20795d18b06efda63401d2f15adeb2b83bbaf6f88d51ff95f8c384c. CI and integration test success do not prove the full game modpack's JFR repository behaves identically. The next required step is a repeat test in the user's full modpack.
+
+No new speculative RAM optimization was added in 0.7.1. The first run proved the NBT string interner is active, but its cumulative byte estimate is not measured freed RAM. ModernFix owns the overlapping NBT Compound key/map optimizations in this setup. Without valid allocation and retained profiles, choosing another subsystem to patch would be guesswork and could duplicate ModernFix/FerriteCore/other mod behavior.
