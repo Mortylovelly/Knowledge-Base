@@ -23,7 +23,7 @@
 - Mod ID: optimizationfix
 - Display name: Optimization Fix
 - Current source version: 0.7.1 (JFR persistence fix in CI; not yet released or runtime-verified)
-- Previous documented 0.6.0 HEAD: a15a4e39264423cf8b5555d522b39edfe7796349\n- 0.7.0 runtime-tested jar: optimization-fix-0.7.0.jar; GitHub Actions run #22 / ID 46179917600 succeeded, but first full-modpack test found empty JFR outputs.\n- 0.7.1 source work: JFR exporter fallback and Java 17 integration test; CI run #29 / ID 46182513044 was in progress when recorded. Update exact HEAD and CI status after workflow completion.
+- Previous documented 0.6.0 HEAD: a15a4e39264423cf8b5555d522b39edfe7796349\n- 0.7.0 runtime-tested jar: optimization-fix-0.7.0.jar; GitHub Actions run #22 / ID 46179917600 succeeded, but first full-modpack test found empty JFR outputs.\n- 0.7.1 source work: JFR exporter fallback, in-memory bounded recording, and Java 17 integration test. First CI attempt #29 / ID 46182513044 failed at compileJava because inserted report-label lines contained literal escaped newline characters; those syntax errors were corrected. Current source HEAD at this update: 57b350384c63ae67d9442b011824d124c7f5f211. Latest CI run #34 / ID 46182672151 is building this corrected source; artifact is not yet verified.
 
 ## 0.7.1 — исправление сохранения JFR (в разработке)
 
