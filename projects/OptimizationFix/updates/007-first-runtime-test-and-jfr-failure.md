@@ -34,3 +34,12 @@ Optimization Fix 0.7.1 is being prepared to:
 - display the actual installed mod version in stats instead of the stale v0.3.0 report label.
 
 At the time of this note, GitHub Actions for 0.7.1 is still running. Do not install or claim 0.7.1 as verified until the workflow succeeds and a new artifact is inspected. Full-modpack JFR runtime verification remains pending even after CI success.
+
+
+## 0.7.1 implementation progress (28.11.2026)
+
+- A first attempt switched JFR to in-memory mode. GitHub Actions run #34 / ID 46182672151 compiled production code but the integration test failed: after stop, an in-memory JFR Recording had no exportable data. A local JFR API check reproduced this behavior. This approach was discarded.
+- Current implementation keeps disk persistence enabled, adds state/repository-size diagnostics around stop, verifies the output file, and falls back from Recording.dump to Recording.getStream(null, null) if the dump is empty.
+- A zero-byte result is deleted and rejected with a detailed IOException before RecordingFile parsing.
+- The integration test now emits explicit custom JFR events, exports a disk-backed recording, and reads events back through RecordingFile.
+- Current candidate run #37 / ID 46182872988 is in progress at the time of this note. Do not distribute 0.7.1 until the final workflow succeeds and the JAR is inspected.
