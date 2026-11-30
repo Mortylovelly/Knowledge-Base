@@ -102,3 +102,14 @@ Update 001 сохраняет историческое состояние на 2
 - [003 — Аудит fauna-модов и реальной работы Fix](updates/003-fauna-modpack-overlap-and-fix-runtime-audit.md)
 - [004 — Состав модпака из 95 позиций и исправления генерации руд Big Globe](updates/004-current-modpack-and-bigglobe-ore-fixes.md) — исторический снимок от 19.11.2026.
 - [005 — Актуальный список модпака: 145 файлов](updates/005-current-modpack-145-files.md)
+
+
+## Отдельный Big Globe datapack — v16 от 30.11.2026
+
+- Подготовлен пользовательский datapack `BigGlobe_VanillaPlus_1.20.1_v16_Nether512_Caves144_OreBalance.zip` на основе v15.
+- Исправлены пустой underground lava-pocket tag, пропущенные Core/Deep Dark layer children, алмазный override Fix 0.4.13, redstone band, баланс основных Overworld ores, Ancient Debris selectors и плотность underground liquid pockets.
+- Сохранены Big Globe 5.3.2, MC 1.20.1, Nether 512, Overworld -160..1504, выключенные surface lava lakes и molten cave weight 0.
+- Архив: 22,773 bytes; SHA-256 `2ce5a34651ba363788f115b1737435178f313e960a72c0fb01abf451d88a5b91`; 53 JSON resources parsed, ZIP CRC passed, duplicate paths отсутствуют.
+- Это отдельный datapack, не новая версия JAR Fix. Main Fix остаётся 0.4.13.
+- Runtime verification pending: новые чанки/тестовый мир, ores counts, water/lava pockets и Ancient Debris frequency ещё необходимо проверить в игре.
+- Подробности и точный план проверки: [update 006 — Big Globe datapack v16](updates/006-bigglobe-datapack-v16-ore-and-cave-fixes.md).
