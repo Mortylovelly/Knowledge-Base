@@ -115,3 +115,19 @@ Update 001 сохраняет историческое состояние на 2
 - Это отдельный datapack, не новая версия JAR Fix. Main Fix остаётся 0.4.13.
 - **Статус: REJECTED / DO NOT INSTALL.** Runtime verification не выполнялась; значения ores и Ancient Debris не валидированы. Не использовать как рабочий datapack.
 - Подробности и точный план проверки: [update 006 — Big Globe datapack v16](updates/006-bigglobe-datapack-v16-ore-and-cave-fixes.md).
+
+
+## Big Globe VanillaPlus v17 — corrected ore depth (30.11.2026)
+
+- v16 was explicitly rejected; do not install it. Its 256–512 value was a surface-relative depth copied from a differently sized upstream world and was not adapted to Overworld minY=-160.
+- v17 is built from the original user-provided v15 archive, not from v16.
+- Diamond depth is 96..160 below local surface with curve multiplier 0.20 and absolute vein-center guard Y>=-144.
+- Gold depth is 64..160 below local surface, chance 0.04, guard Y>=-144. Approximate expected gold:diamond block yield is ~1.41:1 using integrated chance and average vein radius cubed; this is a model estimate requiring runtime sample confirmation.
+- v16-only arbitrary coal/iron/copper/redstone changes are removed.
+- Ancient Debris remains in Nether Y=8..119, with 10% gate per original attempt; test required.
+- Lava underground-pocket tag restored; water tag explicit; underground pocket spacing 4 / separation 2 (water:lava weight 2:1); Core and Deep Dark layer children restored.
+- All dimension/preset/world trait/bedrock/moltencave/surface lava lake files retained byte-for-byte from v15: Overworld -160..1504, Nether 0..512, End -512..512; Nether upper bedrock full Y=511 / empty Y=495.
+- Archive: 18,631 bytes; SHA-256 `eab2d1290ab019685405578f5ecaeffec107be18553de5d71af7fa3b2061fd4a`; 49 JSON parsed, CRC passed, no duplicate paths.
+- Separate datapack only; Fix JAR remains 0.4.13.
+- **Runtime verification pending**; v17 must be placed above `fix:compat_fixes` in datapack priority to ensure ore override precedence.
+- Full audit and test procedure: [update 007 — v17 corrected ore balance](updates/007-bigglobe-datapack-v17-ore-balance-correction.md).
