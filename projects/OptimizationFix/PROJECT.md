@@ -22,10 +22,14 @@
 - Branch: main
 - Mod ID: optimizationfix
 - Display name: Optimization Fix
-- Current version: 0.7.1 (CI verified; full user-modpack JFR runtime verification pending)
-- Previous documented 0.6.0 HEAD: a15a4e39264423cf8b5555d522b39edfe7796349\n- 0.7.0 runtime-tested jar: optimization-fix-0.7.0.jar; GitHub Actions run #22 / ID 46179917600 succeeded, but first full-modpack test found empty JFR outputs.\n- 0.7.1 source work: JFR exporter fallback, in-memory bounded recording, and Java 17 integration test. First CI attempt #29 / ID 46182513044 failed at compileJava because inserted report-label lines contained literal escaped newline characters; those syntax errors were corrected. Current source HEAD at this update: 57b350384c63ae67d9442b011824d124c7f5f211. Run #34 / ID 46182672151 compiled Java but failed the first integration test because the in-memory recording experiment produced no exportable data. This approach was discarded; disk-backed recording is retained and the test now emits explicit custom JFR events. Latest CI run #37 / ID 46182872988 is in progress; artifact is not yet verified.
+- Current version: 0.7.1 (GitHub Actions and Java 17 integration test verified; full user-modpack runtime verification still pending).
+- Built source commit: a013301eafc6640f8a501ba7f39da2ae5b4c087f.
+- GitHub Actions run #37 / ID 46182872988: success; artifact ID 15278546174.
+- Main artifact: optimization-fix-0.7.1.jar; SHA-256 ce7901d0e20795d18b06efda63401d2f15adeb2b83bbaf6f88d51ff95f8c384c.
+- Documentation-only follow-up commit in Fix-test: 6252b09ac9aad9f3dd7909aee27df1ba8a64d726.
+- Last full-modpack runtime evidence is still from optimization-fix-0.7.0.jar. The user's installation and real-game test of 0.7.1 have not yet been confirmed.
 
-## 0.7.1 — исправление сохранения JFR (в разработке)
+## 0.7.1 — исправление сохранения JFR (реализация и CI проверены; runtime-проверка ожидается)
 
 Первый тест в полном пользовательском модпаке 28.11.2026 выявил блокирующую ошибку: оба режима профайлера стартовали, но создавали JFR файлы размером 0 байт. Анализатор падал на чтении RecordingFile с сообщением "Not a valid Flight Recorder file. File length is only 0 bytes." Это зафиксировано в отдельном подробном отчёте: [первый runtime-тест](tests/2026-11-28-first-modpack-runtime-test.md).
 
@@ -39,7 +43,7 @@
 
 Профиль по-прежнему ручной, с disk-backed repository, лимитом 128 MiB и ограничением длительности. Не следует переводить Recording в in-memory режим: JFR отбрасывает его данные после stop. Профилирование не предназначено для benchmark FPS/TPS.
 
-Статус: CI для 0.7.1 должен быть успешным до выдачи JAR; даже успешный CI не заменяет повторный тест в полном модпаке. Не считать 0.7.1 выпущенной/проверенной, пока workflow и реальный JFR файл не подтверждены.
+Статус: GitHub Actions run #37 успешен, JAR выдан и проверен по metadata, а Java 17 integration test подтвердил экспорт и чтение JFR. Это подтверждает сборку и тест экспортера, но не поведение в настоящем игровом процессе. Полная runtime-проверка 0.7.1 остаётся pending до установки владельцем и получения двух ненулевых читаемых JFR-файлов из полного модпака.
 
 ## 0.7.1 — результат CI и артефакт
 
@@ -422,14 +426,16 @@ logs/minecraft-ai-agent/custom/latest.log
 - JAR metadata checked: mod ID optimizationfix, version 0.3.0, Minecraft 1.20.1, Java >=17, Fabric API >=0.92.12+1.20.1. New Governor/policy/command classes are present.
 - CI and unit tests passed. In-game startup and the complete user modpack runtime test remain pending; do not claim measured RAM savings before A/B tests.
 
-## Следующий этап
+## Текущая точка остановки — 30.11.2026
 
-1. Установить 0.6.0 на отдельном тестовом профиле Minecraft 1.20.1 Fabric, удалить предыдущий Optimization Fix JAR и не держать две версии одного Mod ID.
-2. Проверить startup, Mixin application и обычную игру с текущим ModernFix 5.25.2 и остальными модами.
-3. Выполнить `/optimizationfix stats`, проверить обычный WARN log и AI Agent custom RAM log.
-4. Для allocation-профиля выполнить `/optimizationfix profile start 60`; для class census — `/optimizationfix profile retained 60`. В обоих отчётах теперь есть GCHeapSummary trend, если во время записи были GC events.
-5. Не вызывать System.gc() специально. Дождаться нормальной игровой активности и завершения профиля.
-6. Забрать .jfr и .txt из logs/optimizationfix/profiles, отправить вместе с logs/latest.log и кастомным RAM log для анализа.
-7. Сравнивать post-GC heap usage только при сопоставимой нагрузке и GC-паттерне. Общий heapUsed после молодых/смешанных/полных GC не является old-generation-only live set; одиночная положительная дельта не доказывает утечку.
-8. Сопоставлять allocation top, retained class census, post-GC heap trend, GC pauses, native/direct memory, loaded chunks и Xmx; не смешивать эти величины и не заявлять измеренное снижение RAM без A/B теста.
-9. Полный runtime-тест всей пользовательской сборки и реальное поведение JFR внутри игрового процесса остаются pending до проверки на стороне владельца. CI success не доказывает in-game совместимость.
+Работа над Optimization Fix **поставлена на паузу по решению владельца**, потому что сейчас продолжается отдельная работа над датапаком. Мод не закрыт и не объявлен завершённым. При возвращении продолжать с документа [009 — точка остановки и инструкция продолжения](updates/009-handoff-2026-11-30.md), а не со старых пунктов из ранних версий этого файла.
+
+Текущее состояние:
+- Целевая платформа остаётся Minecraft 1.20.1 / Fabric / Java 17.
+- Последний CI-проверенный артефакт — Optimization Fix 0.7.1, собранный из commit a013301eafc6640f8a501ba7f39da2ae5b4c087f; GitHub Actions run #37 успешен.
+- Полный пользовательский модпак фактически тестировался с 0.7.0. В этом тесте оба JFR-файла оказались нулевого размера, поэтому allocation sites и retained class census получить не удалось.
+- Для 0.7.1 реализован disk-backed JFR export с проверкой размера и fallback; CI и Java 17 integration test прошли. Но пока нет подтверждённого отчёта после запуска 0.7.1 внутри игры.
+- Следующий технический шаг при возвращении — не добавлять новые оптимизации наугад, а установить единственный JAR 0.7.1, получить оба JFR-профиля и проверить их содержимое.
+- После анализа профилей выбирать только конкретную оптимизацию, подтверждённую данными. Перед заявлениями об экономии памяти проводить контролируемое сравнение на одинаковом сценарии.
+
+Подробнее: [009 — handoff](updates/009-handoff-2026-11-30.md); [первый runtime-тест 28.11.2026](tests/2026-11-28-first-modpack-runtime-test.md); [исправление JFR export 0.7.1](updates/008-jfr-export-fix-0.7.1.md).
