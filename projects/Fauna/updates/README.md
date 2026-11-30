@@ -6,6 +6,6 @@
 4. [004 — Состав модпака из 95 позиций и исправления генерации руд Big Globe](004-current-modpack-and-bigglobe-ore-fixes.md) — исторический снимок от 19.11.2026.
 5. [005 — Актуальный список модпака: 145 файлов](005-current-modpack-145-files.md)
 
-6. [006 — Big Globe VanillaPlus v16: баланс руд, Ancient Debris и восстановление подземных water/lava pockets](006-bigglobe-datapack-v16-ore-and-cave-fixes.md)
+6. [006 — Big Globe VanillaPlus v16: ОТМЕНЁН, ошибочные ore-depth ranges; не устанавливать](006-bigglobe-datapack-v16-ore-and-cave-fixes.md)
 
 Следующий номер: `007`. История дополняется новыми записями; предыдущие записи не переписывать задним числом.
