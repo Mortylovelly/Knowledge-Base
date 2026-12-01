@@ -125,15 +125,17 @@ Update 001 сохраняет историческое состояние на 2
 - Do not mix v17 and v18 in one world. Use v18 for the current test; v17 remains historical.
 - Full historical details: [update 007 — v17](updates/007-bigglobe-datapack-v17-ore-balance-correction.md).
 
-## Big Globe VanillaPlus v18 — current candidate, runtime test pending (01.12.2026)
+## Big Globe VanillaPlus v18 — REJECTED / DO NOT USE (01.12.2026)
 
-- v18 was rebuilt directly from the newly uploaded v15 archive. It does not derive from v16 or the previous v17.
-- Overworld remains -160..1504 (sea level 0), Nether 0..511, End -512..511. Dimension types, preset, world traits, bedrock, cave layer and molten-cave settings remain byte-for-byte identical to v15.
-- The only pre-existing worldgen file changed is the empty underground lava-pocket biome tag; the water tag and upstream underground pocket structure set are added with default spacing 6 / separation 3 and water:lava weight 100:50.
-- Surface lava lakes remain disabled. Molten caves remain disabled. Core/Deep Dark layer children were not restored; cave/shaft settings remain as v15.
-- Eight vanilla Overworld ores receive depth-capped chance functions relative to local surface. Coal and iron are tuned well above diamond; gold is tuned above diamond; copper, redstone, lapis and emerald retain their own bounded depth/biome conditions.
-- Ancient Debris random-Y and under-lava selectors retain original Y sampling and valid-Y checks, each with a 25% gate (approximately 75% fewer attempts); no new absolute Y limits.
-- Create ores from Fix 0.4.13 are not changed. Fix JAR remains 0.4.13.
-- Archive: 22,522 bytes; SHA-256 `288ac0843cc9a519fedf0a57f3edd3ed0260ec132fcf81d6c7ade4b97275e43c`; 55 JSON parsed; ZIP CRC passed; no duplicate paths; 12 new resources.
-- **Runtime test pending.** Big Globe script compilation and in-game generation must be tested in a separate world with new chunks. v18 must override other packs that replace the same resources.
-- Full audit: [update 008 — v18](updates/008-bigglobe-datapack-v18-ore-ancient-debris-pockets.md).
+- After installation, Minecraft reported that it could not process the datapack.
+- The two custom Ancient Debris scripts put the required boolean return inside a `random.if` conditional and did not guarantee a return value when the random branch was skipped. Treat v18 as rejected.
+- Historical settings and details: [update 008 — v18](updates/008-bigglobe-datapack-v18-ore-ancient-debris-pockets.md).
+
+## Big Globe VanillaPlus v19 — script hotfix candidate (01.12.2026)
+
+- v19 is a hotfix of v18, which itself was reconstructed from the user-uploaded v15 archive.
+- Ancient Debris selectors now always return boolean using `random.nextBoolean(0.25I) && y.isBetween[...] && placeFeature(...)`. The original random-Y and under-lava sampling and valid-Y bounds are preserved.
+- All heights, dimension settings, bedrock, caves/shafts, ore configs, underground water/lava pocket tags and pocket spacing remain as v18; no new dimension/Y edits.
+- Archive: 22,680 bytes; SHA-256 `a838207874d9391cf61fa1f95d6b2cd75101d3f41c104d10bbab38ef914a0669`; 57 entries; 56 JSON/metadata parsed; ZIP CRC passed; no duplicate paths.
+- **Runtime `/reload` still pending.** v19 is a static hotfix candidate, not claimed game-tested. Use a test world and keep v15 as backup.
+- Full audit: [update 009 — v19 hotfix](updates/009-bigglobe-datapack-v19-script-hotfix.md).
