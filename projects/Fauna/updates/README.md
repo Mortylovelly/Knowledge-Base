@@ -13,4 +13,6 @@
 
 9. [009 — Big Globe VanillaPlus v19: hotfix скриптов Ancient Debris после ошибки загрузки v18](009-bigglobe-datapack-v19-script-hotfix.md)
 
-Следующий номер: `010`. История дополняется новыми записями; предыдущие записи не переписывать задним числом.
+10. [010 — Big Globe VanillaPlus v20: снижение плотности руд, меньшие жилы и очень редкий Ancient Debris](010-bigglobe-datapack-v20-ore-density-and-ancient-debris.md)
+
+Следующий номер: `011`. История дополняется новыми записями; предыдущие записи не переписывать задним числом.
