@@ -117,17 +117,23 @@ Update 001 сохраняет историческое состояние на 2
 - Подробности и точный план проверки: [update 006 — Big Globe datapack v16](updates/006-bigglobe-datapack-v16-ore-and-cave-fixes.md).
 
 
-## Big Globe VanillaPlus v17 — corrected ore depth (30.11.2026)
+## Big Globe VanillaPlus v17 — superseded iteration (30.11.2026)
 
-- v16 was explicitly rejected; do not install it. Its 256–512 value was a surface-relative depth copied from a differently sized upstream world and was not adapted to Overworld minY=-160.
-- v17 is built from the original user-provided v15 archive, not from v16.
-- Diamond depth is 96..160 below local surface with curve multiplier 0.20 and absolute vein-center guard Y>=-144.
-- Gold depth is 64..160 below local surface, chance 0.04, guard Y>=-144. Approximate expected gold:diamond block yield is ~1.41:1 using integrated chance and average vein radius cubed; this is a model estimate requiring runtime sample confirmation.
-- v16-only arbitrary coal/iron/copper/redstone changes are removed.
-- Ancient Debris remains in Nether Y=8..119, with 10% gate per original attempt; test required.
-- Lava underground-pocket tag restored; water tag explicit; underground pocket spacing 4 / separation 2 (water:lava weight 2:1); Core and Deep Dark layer children restored.
-- All dimension/preset/world trait/bedrock/moltencave/surface lava lake files retained byte-for-byte from v15: Overworld -160..1504, Nether 0..512, End -512..512; Nether upper bedrock full Y=511 / empty Y=495.
-- Archive: 18,631 bytes; SHA-256 `eab2d1290ab019685405578f5ecaeffec107be18553de5d71af7fa3b2061fd4a`; 49 JSON parsed, CRC passed, no duplicate paths.
-- Separate datapack only; Fix JAR remains 0.4.13.
-- **Runtime verification pending**; v17 must be placed above `fix:compat_fixes` in datapack priority to ensure ore override precedence.
-- Full audit and test procedure: [update 007 — v17 corrected ore balance](updates/007-bigglobe-datapack-v17-ore-balance-correction.md).
+- v17 is retained as a historical iteration documented in update 007.
+- It changed Ancient Debris Y range, underground-pocket spacing and Core/Deep Dark layer children.
+- The owner subsequently clarified that the current repair must preserve all non-target v15 worldgen settings and Ancient Debris Y sampling; v18 is the new clean rebuild from v15.
+- Do not mix v17 and v18 in one world. Use v18 for the current test; v17 remains historical.
+- Full historical details: [update 007 — v17](updates/007-bigglobe-datapack-v17-ore-balance-correction.md).
+
+## Big Globe VanillaPlus v18 — current candidate, runtime test pending (01.12.2026)
+
+- v18 was rebuilt directly from the newly uploaded v15 archive. It does not derive from v16 or the previous v17.
+- Overworld remains -160..1504 (sea level 0), Nether 0..511, End -512..511. Dimension types, preset, world traits, bedrock, cave layer and molten-cave settings remain byte-for-byte identical to v15.
+- The only pre-existing worldgen file changed is the empty underground lava-pocket biome tag; the water tag and upstream underground pocket structure set are added with default spacing 6 / separation 3 and water:lava weight 100:50.
+- Surface lava lakes remain disabled. Molten caves remain disabled. Core/Deep Dark layer children were not restored; cave/shaft settings remain as v15.
+- Eight vanilla Overworld ores receive depth-capped chance functions relative to local surface. Coal and iron are tuned well above diamond; gold is tuned above diamond; copper, redstone, lapis and emerald retain their own bounded depth/biome conditions.
+- Ancient Debris random-Y and under-lava selectors retain original Y sampling and valid-Y checks, each with a 25% gate (approximately 75% fewer attempts); no new absolute Y limits.
+- Create ores from Fix 0.4.13 are not changed. Fix JAR remains 0.4.13.
+- Archive: 22,522 bytes; SHA-256 `288ac0843cc9a519fedf0a57f3edd3ed0260ec132fcf81d6c7ade4b97275e43c`; 55 JSON parsed; ZIP CRC passed; no duplicate paths; 12 new resources.
+- **Runtime test pending.** Big Globe script compilation and in-game generation must be tested in a separate world with new chunks. v18 must override other packs that replace the same resources.
+- Full audit: [update 008 — v18](updates/008-bigglobe-datapack-v18-ore-ancient-debris-pockets.md).
