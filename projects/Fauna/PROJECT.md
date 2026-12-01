@@ -5,11 +5,11 @@
 - **Mod ID:** `fix`.
 - **Целевая линия:** Minecraft 1.20.1 / Fabric / Java 17 bytecode.
 - **Подтверждённая ветка:** `main`.
-- **Текущая версия исходников:** `0.4.13`.
-- **Последний HEAD:** [`2427d98e726d035112badd199a7e8ec7250a85c7`](https://github.com/Mortylovelly/Fauna-/commit/ecadeb503f1e3d1eaaa3b2f6a472ae861088437d).
-- **Последний Actions build:** [run 45036701275](https://github.com/Mortylovelly/Fauna-/actions/runs/45036701275), `completed / success` для exact HEAD.
-- **Artifact:** `fix-build`, ID `14759399821`, не истёк на момент update 004.
-- **Runtime:** проверка руд в созданном мире и серверный тест после 0.4.13 не подтверждены.
+- **Текущая версия исходников:** `0.4.16`.
+- **Последний HEAD:** [`4bdfee67e76c0cbe2ad10221a2def89f97f0cefb`](https://github.com/Mortylovelly/Fauna-/commit/4bdfee67e76c0cbe2ad10221a2def89f97f0cefb).
+- **Последний Actions build:** [run 46715611978](https://github.com/Mortylovelly/Fauna-/actions/runs/46715611978), `completed / success` для exact HEAD.
+- **Artifact:** `fix-build`, ID `15523199569`, не истёк на момент update 012.
+- **Runtime:** компиляция и статическая проверка JAR подтверждены; генерация руд в новых чанках в игре/на сервере ещё не проверена.
 
 ## Среда сборки
 
@@ -23,7 +23,7 @@
 | Gradle в workflow | 9.5.0 |
 | JDK в workflow | 21 |
 | Java source/target/release | 17 |
-| mod_version | 0.4.13 |
+| mod_version | 0.4.16 |
 
 Runtime/bytecode target остаётся Java 17, но CI запускает Gradle/Loom на JDK 21.
 
@@ -34,7 +34,7 @@ Runtime/bytecode target остаётся Java 17, но CI запускает Gra
 - Регистрирует правила удаления отдельных дублирующих natural-spawn entries между fauna-модами; сами entity registrations, spawn eggs, ручной summon и уже существующие сущности не удаляются.
 - Содержит targeted compatibility loot-table data для YUNG's Cave Biomes / Cave Biomes Delight.
 - Логирует наличие ряда модов модпака для диагностики.
-- С версии 0.4.13 содержит Big Globe ore-generation compatibility data для алмазов, редстоуна, Create Zinc и Create Nuclear (Uranium, Lead, Autunite). Интеграция генерации BetterNether намеренно исключена: в текущем resource pack нет ссылок на блоки или биомы BetterNether.
+- В версии 0.4.16 встроенный ALWAYS_ENABLED resource pack `compat_fixes` содержит overrides всех восьми ванильных руд Overworld, пяти поддерживаемых жил Create/Create Nuclear, четырёх Nether features (gold/quartz) и двух селекторов Ancient Debris. Ore-тег остаётся additive (`replace:false`), поэтому vanilla Big Globe ore list не удаляется. Интеграция BetterNether намеренно исключена.
 
 ## Биомы и генерация мира — важно
 
@@ -79,18 +79,19 @@ Update 001 сохраняет историческое состояние на 2
 
 ## GitHub Actions
 
-- HEAD SHA: `2427d98e726d035112badd199a7e8ec7250a85c7`.
-- Commit: [Remove BetterNether worldgen compatibility](https://github.com/Mortylovelly/Fauna-/commit/2427d98e726d035112badd199a7e8ec7250a85c7), 2026-11-22.
-- [Actions run 45036701275](https://github.com/Mortylovelly/Fauna-/actions/runs/45036701275): `completed / success`, exact HEAD.
-- Artifact `fix-build`, ID `14759399821`, присутствует и не истёк.
+- HEAD SHA: `4bdfee67e76c0cbe2ad10221a2def89f97f0cefb`.
+- Commit: [Move Big Globe ore balance into Fix 0.4.16](https://github.com/Mortylovelly/Fauna-/commit/4bdfee67e76c0cbe2ad10221a2def89f97f0cefb), 2026-12-01.
+- [Actions run 46715611978](https://github.com/Mortylovelly/Fauna-/actions/runs/46715611978): `completed / success`, run #104, exact HEAD.
+- Artifact `fix-build`, ID `15523199569`, присутствует и не истёк.
+- Собранный `Fix-0.4.16.jar`: 128,363 bytes; SHA-256 `99d7868794d61dacd3de8613e7d350ba331cfc78c602111ad58c0fcba28e62c4`.
 
 ## Текущее состояние
 
 - Активная подтверждённая линия: Minecraft 1.20.1 Fabric, `main`.
-- Активная версия исходников Fix: 0.4.13.
-- Build 0.4.13 проходит на exact HEAD `2427d98`; CI использует JDK 21 при Java 17 bytecode target.
+- Активная версия исходников Fix: 0.4.16.
+- Build 0.4.16 проходит на exact HEAD `4bdfee67`; Actions run 46715611978 завершился `success`, CI использует JDK 21 при Java 17 bytecode target.
 - Текущий список сборки: 145 позиций, update 005; update 004 — исторический снимок из 95 позиций.
-- В 0.4.13 BetterNether worldgen compatibility удалена; Big Globe ore compatibility остаётся для алмазов, редстоуна, Create Zinc и Create Nuclear. Распределение руд ещё не проверялось в игре.
+- В 0.4.16 BetterNether worldgen compatibility отсутствует; полный набор баланса Big Globe руд перенесён в ресурс-пак самого Fix. Проверка генерации в новых игровых чанках ещё требуется. Datapack v23 не содержит ore overrides и используется только для не-рудных настроек мира.
 - Autunite deepslate replacement требует отдельной проверки/возможного дополнения.
 - Runtime-аудит update 003 нашёл проблемы в fauna-dedup и Faunify+C2ME; не считать их исправленными изменениями 0.4.13.
 - Для возвращения биомного алгоритма нужно сначала выбрать целевую feature-ветку вместе с владельцем.
@@ -102,6 +103,7 @@ Update 001 сохраняет историческое состояние на 2
 - [003 — Аудит fauna-модов и реальной работы Fix](updates/003-fauna-modpack-overlap-and-fix-runtime-audit.md)
 - [004 — Состав модпака из 95 позиций и исправления генерации руд Big Globe](updates/004-current-modpack-and-bigglobe-ore-fixes.md) — исторический снимок от 19.11.2026.
 - [005 — Актуальный список модпака: 145 файлов](updates/005-current-modpack-145-files.md)
+- [012 — Fix 0.4.16: перенос всего баланса руд в мод и Big Globe v23 без ore overrides](updates/012-fix-0.4.16-ore-migration-and-bigglobe-v23-nonore-datapack.md)
 
 
 ## Отдельный Big Globe datapack — v16 от 30.11.2026 — ОТМЕНЁН
@@ -143,7 +145,7 @@ Update 001 сохраняет историческое состояние на 2
 - Owner's follow-up reported coal/copper remained too abundant, Nether quartz/gold were excessive, and Ancient Debris was too rare. v21 addresses those points.
 - Historical details: [update 010 — v20](updates/010-bigglobe-datapack-v20-ore-density-and-ancient-debris.md).
 
-## Big Globe VanillaPlus v21 — current candidate, runtime test pending (01.12.2026)
+## Big Globe VanillaPlus v21 — superseded by Fix 0.4.16 and v23 (01.12.2026)
 
 - Based on v20; all dimension heights, dimension settings, bedrock, caves/shafts, Core/Deep Dark, molten caves and underground liquid pockets are unchanged.
 - Overworld vanilla ore chances: coal and copper reduced another 30%; iron, gold, diamond, redstone, lapis and emerald reduced another 10%. Existing vein sizes from v20 preserved.
@@ -151,5 +153,16 @@ Update 001 сохраняет историческое состояние на 2
 - New Big Globe 5.3.2 Nether overrides for gold_less/gold_more and quartz_less/quartz_more: chances 0.25→0.10 and 0.50→0.20 respectively; these biome-tag gates are preserved and vein radii slightly reduced.
 - Ancient Debris gate increased from 1% to 5% per built-in selector attempt: five times v20 but still five times lower than v19's 25%. Original Y sampling and bounds preserved.
 - Archive: 26,466 bytes; SHA-256 `47db69a16704f8aa100cebd1cceceed2b7c8a192a614f07d2c644043e7e59483`; 66 entries; 65 JSON/metadata parsed; ZIP CRC passed; no duplicate paths; 21-file target diff only.
-- Runtime `/reload` and in-game counts are pending. Use only v21 and place it above `fix:compat_fixes` and competing resource packs.
+- v21 superseded: its ore overrides have been moved into Fix 0.4.16. Do not install v21 or v22 together with the new mod; use v23 only for the retained non-ore world fixes.
 - Full audit: [update 011 — v21](updates/011-bigglobe-datapack-v21-overworld-ores-nether-quartz-gold-debris.md).
+
+
+## Big Globe VanillaPlus v23 — non-ore world fixes only (01.12.2026)
+
+- v23 is rebuilt from v22 and intentionally contains no ore feature overrides, no Ancient Debris selector overrides and no Overworld ore-tag override. Ore frequency, vein size and custom ore registration are now handled exclusively by Fix 0.4.16.
+- Retains the latest non-ore v22 settings: Overworld -160..1504, Nether 0..512, End -512..512; Big Globe preset/dimension traits, bedrock, caves/layers, surface lava-lake disable tag and underground water/lava pocket structure settings.
+- Archive: 16,286 bytes; 47 ZIP entries; 46 JSON/metadata documents parsed; ZIP CRC passed; no duplicate paths.
+- Exactly 20 ore-specific files were removed from v22: eight vanilla Overworld ore configs, five Create/Create Nuclear ore configs, four Nether gold/quartz features, two Ancient Debris selectors and the Overworld ores tag override. All non-ore game files remain byte-for-byte identical to v22; only README and pack metadata description were rewritten.
+- Install together with Fix 0.4.16. Remove/disable v18–v22 datapacks; those old archives still contain ore overrides and can take precedence over the mod's built-in pack.
+- In-game testing of newly generated chunks is still pending. Existing chunks are not retroactively regenerated.
+- Archive SHA-256: `a62a451e997466c8d7ad33e85cdad73b620f0ab01327acda7601e94982a1b3f5`.

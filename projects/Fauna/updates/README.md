@@ -16,5 +16,6 @@
 10. [010 — Big Globe VanillaPlus v20: снижение плотности руд, меньшие жилы и очень редкий Ancient Debris](010-bigglobe-datapack-v20-ore-density-and-ancient-debris.md)
 
 11. [011 — Big Globe VanillaPlus v21: снижение руд Overworld, кварца/золота в Незере и баланс Ancient Debris](011-bigglobe-datapack-v21-overworld-ores-nether-quartz-gold-debris.md)
+12. [012 — Fix 0.4.16: перенос баланса руд в мод и Big Globe v23 без ore overrides](012-fix-0.4.16-ore-migration-and-bigglobe-v23-nonore-datapack.md)
 
-Следующий номер: `012`. История дополняется новыми записями; предыдущие записи не переписывать задним числом.
+Следующий номер: `013`. История дополняется новыми записями; предыдущие записи не переписывать задним числом.
