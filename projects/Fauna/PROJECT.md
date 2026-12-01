@@ -131,11 +131,18 @@ Update 001 сохраняет историческое состояние на 2
 - The two custom Ancient Debris scripts put the required boolean return inside a `random.if` conditional and did not guarantee a return value when the random branch was skipped. Treat v18 as rejected.
 - Historical settings and details: [update 008 — v18](updates/008-bigglobe-datapack-v18-ore-ancient-debris-pockets.md).
 
-## Big Globe VanillaPlus v19 — script hotfix candidate (01.12.2026)
+## Big Globe VanillaPlus v19 — superseded hotfix candidate (01.12.2026)
 
-- v19 is a hotfix of v18, which itself was reconstructed from the user-uploaded v15 archive.
-- Ancient Debris selectors now always return boolean using `random.nextBoolean(0.25I) && y.isBetween[...] && placeFeature(...)`. The original random-Y and under-lava sampling and valid-Y bounds are preserved.
-- All heights, dimension settings, bedrock, caves/shafts, ore configs, underground water/lava pocket tags and pocket spacing remain as v18; no new dimension/Y edits.
-- Archive: 22,680 bytes; SHA-256 `a838207874d9391cf61fa1f95d6b2cd75101d3f41c104d10bbab38ef914a0669`; 57 entries; 56 JSON/metadata parsed; ZIP CRC passed; no duplicate paths.
-- **Runtime `/reload` still pending.** v19 is a static hotfix candidate, not claimed game-tested. Use a test world and keep v15 as backup.
-- Full audit: [update 009 — v19 hotfix](updates/009-bigglobe-datapack-v19-script-hotfix.md).
+- v19 fixed the Ancient Debris script boolean-return issue found in v18, but its 25% selector gate did not sufficiently reduce Ancient Debris frequency according to the user's fresh-world test.
+- v19 is retained as a historical version; do not run it alongside v20.
+- Historical details: [update 009 — v19 hotfix](updates/009-bigglobe-datapack-v19-script-hotfix.md).
+
+## Big Globe VanillaPlus v20 — current candidate, runtime test pending (01.12.2026)
+
+- Rebuilt from v19; heights, dimension types, world preset/traits, bedrock, cave/shaft layers, pockets and surface-lava settings remain unchanged.
+- All 8 vanilla Overworld ores now have lower chances; iron and gold additionally have substantially smaller average/max veins; diamonds are significantly rarer and smaller.
+- Known Big Globe ores injected by Fix 0.4.13 are also overridden: Create Zinc, Create Nuclear Uranium, both Create Nuclear Lead feature entries and Create Nuclear Autunite.
+- Ancient Debris selector gate is 1% per built-in attempt (down from 25% in v19); original Y selection and valid-Y bounds are unchanged.
+- Archive: 24,954 bytes; SHA-256 `c9f4d5d798cab64aefe7227a12377f357c29b9c546918b1363516c3ec6338e51`; 62 entries; 61 JSON/metadata parsed; ZIP CRC passed; no duplicate paths.
+- Runtime `/reload` and fresh-chunk generation have not been tested. v20 must be above `fix:compat_fixes` and only one of v18/v19/v20 should be enabled.
+- Full audit: [update 010 — v20 ore density and Ancient Debris](updates/010-bigglobe-datapack-v20-ore-density-and-ancient-debris.md).
