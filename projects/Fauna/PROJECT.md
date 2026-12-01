@@ -137,12 +137,19 @@ Update 001 сохраняет историческое состояние на 2
 - v19 is retained as a historical version; do not run it alongside v20.
 - Historical details: [update 009 — v19 hotfix](updates/009-bigglobe-datapack-v19-script-hotfix.md).
 
-## Big Globe VanillaPlus v20 — current candidate, runtime test pending (01.12.2026)
+## Big Globe VanillaPlus v20 — superseded by v21 (01.12.2026)
 
-- Rebuilt from v19; heights, dimension types, world preset/traits, bedrock, cave/shaft layers, pockets and surface-lava settings remain unchanged.
-- All 8 vanilla Overworld ores now have lower chances; iron and gold additionally have substantially smaller average/max veins; diamonds are significantly rarer and smaller.
-- Known Big Globe ores injected by Fix 0.4.13 are also overridden: Create Zinc, Create Nuclear Uranium, both Create Nuclear Lead feature entries and Create Nuclear Autunite.
-- Ancient Debris selector gate is 1% per built-in attempt (down from 25% in v19); original Y selection and valid-Y bounds are unchanged.
-- Archive: 24,954 bytes; SHA-256 `c9f4d5d798cab64aefe7227a12377f357c29b9c546918b1363516c3ec6338e51`; 62 entries; 61 JSON/metadata parsed; ZIP CRC passed; no duplicate paths.
-- Runtime `/reload` and fresh-chunk generation have not been tested. v20 must be above `fix:compat_fixes` and only one of v18/v19/v20 should be enabled.
-- Full audit: [update 010 — v20 ore density and Ancient Debris](updates/010-bigglobe-datapack-v20-ore-density-and-ancient-debris.md).
+- v20 reduced all vanilla Overworld ores, made iron/gold/diamond veins smaller, reduced selected Fix 0.4.13 modded ores, and set Ancient Debris gate to 1%.
+- Owner's follow-up reported coal/copper remained too abundant, Nether quartz/gold were excessive, and Ancient Debris was too rare. v21 addresses those points.
+- Historical details: [update 010 — v20](updates/010-bigglobe-datapack-v20-ore-density-and-ancient-debris.md).
+
+## Big Globe VanillaPlus v21 — current candidate, runtime test pending (01.12.2026)
+
+- Based on v20; all dimension heights, dimension settings, bedrock, caves/shafts, Core/Deep Dark, molten caves and underground liquid pockets are unchanged.
+- Overworld vanilla ore chances: coal and copper reduced another 30%; iron, gold, diamond, redstone, lapis and emerald reduced another 10%. Existing vein sizes from v20 preserved.
+- Fix 0.4.13 ores (Create Zinc, Create Nuclear Uranium, both Lead features, Autunite) reduced an additional 10%.
+- New Big Globe 5.3.2 Nether overrides for gold_less/gold_more and quartz_less/quartz_more: chances 0.25→0.10 and 0.50→0.20 respectively; these biome-tag gates are preserved and vein radii slightly reduced.
+- Ancient Debris gate increased from 1% to 5% per built-in selector attempt: five times v20 but still five times lower than v19's 25%. Original Y sampling and bounds preserved.
+- Archive: 26,466 bytes; SHA-256 `47db69a16704f8aa100cebd1cceceed2b7c8a192a614f07d2c644043e7e59483`; 66 entries; 65 JSON/metadata parsed; ZIP CRC passed; no duplicate paths; 21-file target diff only.
+- Runtime `/reload` and in-game counts are pending. Use only v21 and place it above `fix:compat_fixes` and competing resource packs.
+- Full audit: [update 011 — v21](updates/011-bigglobe-datapack-v21-overworld-ores-nether-quartz-gold-debris.md).
