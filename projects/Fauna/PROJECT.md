@@ -5,10 +5,10 @@
 - **Mod ID:** `fix`.
 - **Целевая линия:** Minecraft 1.20.1 / Fabric / Java 17 bytecode.
 - **Подтверждённая ветка:** `main`.
-- **Текущая версия исходников:** `0.4.19`.
-- **Последний HEAD:** [`54e19b7a936750ed4bfc90279a0652d930289468`](https://github.com/Mortylovelly/Fauna-/commit/54e19b7a936750ed4bfc90279a0652d930289468).
-- **Последний Actions build:** [run 46911612128](https://github.com/Mortylovelly/Fauna-/actions/runs/46911612128), `completed / success` для exact HEAD.
-- **Artifact:** `fix-build`, ID `15621411418`, не истёк на момент update 015.
+- **Текущая версия исходников:** `0.4.20`.
+- **Последний HEAD:** [`333ba8c85d9bbf81aef7a96495912ab7fa00d8e1`](https://github.com/Mortylovelly/Fauna-/commit/333ba8c85d9bbf81aef7a96495912ab7fa00d8e1).
+- **Последний Actions build:** [run 46915893854](https://github.com/Mortylovelly/Fauna-/actions/runs/46915893854), `completed / success` для exact HEAD.
+- **Artifact:** `fix-build`, ID `15624417919`, не истёк на момент update 016.
 - **Runtime:** компиляция и статическая проверка JAR подтверждены; генерация руд в новых чанках в игре/на сервере ещё не проверена.
 
 ## Среда сборки
@@ -23,7 +23,7 @@
 | Gradle в workflow | 9.5.0 |
 | JDK в workflow | 21 |
 | Java source/target/release | 17 |
-| mod_version | 0.4.19 |
+| mod_version | 0.4.20 |
 
 Runtime/bytecode target остаётся Java 17, но CI запускает Gradle/Loom на JDK 21.
 
@@ -34,7 +34,7 @@ Runtime/bytecode target остаётся Java 17, но CI запускает Gra
 - Регистрирует правила удаления отдельных дублирующих natural-spawn entries между fauna-модами; сами entity registrations, spawn eggs, ручной summon и уже существующие сущности не удаляются.
 - Содержит targeted compatibility loot-table data для YUNG's Cave Biomes / Cave Biomes Delight.
 - Логирует наличие ряда модов модпака для диагностики.
-- В версии 0.4.19 встроенный ALWAYS_ENABLED resource pack `compat_fixes` содержит overrides 8 ванильных Overworld-руд, 5 проходов Create/Create Nuclear, 4 Nether gold/quartz, 2 Nether sulfur, 7 End-island руд и 2 селектора Ancient Debris. Ore-тег `bigglobe:overworld/ores` остаётся additive (`replace:false`), vanilla список не удаляется. В 0.4.17 исправлен cutoff глубины; в 0.4.18 снижены шансы coal/iron/copper/lapis ×0.80, diamond/redstone/gold ×0.95, Create/Create Nuclear ×0.95. В 0.4.19 изменены только радиусы сферических жил: заметнее для coal, iron и diamond, мягко для остальных. Seeds, chance scripts, блоки замены, высотные диапазоны и biome eligibility сохранены. Ancient Debris — scripted single-block feature без sphere radius, его селекторы и 5% gate не менялись. Интеграция BetterNether намеренно исключена.
+- В версии 0.4.20 встроенный ALWAYS_ENABLED resource pack `compat_fixes` содержит overrides 8 ванильных Overworld-руд, 5 проходов Create/Create Nuclear, 4 Nether gold/quartz, 2 Nether sulfur, 7 End-island руд и 2 селектора Ancient Debris. Ore-тег `bigglobe:overworld/ores` остаётся additive (`replace:false`), vanilla список не удаляется. В 0.4.17 исправлен cutoff глубины; в 0.4.18 снижены шансы coal/iron/copper/lapis ×0.80, diamond/redstone/gold ×0.95, Create/Create Nuclear ×0.95. В 0.4.19 изменены радиусы сферических жил. В 0.4.20 coal/iron chance повышен с ×0.80 до ×0.82, diamond — с ×0.95 до ×1.05; copper/redstone радиусы чуть уменьшены, diamond radius чуть увеличен, coal/iron радиусы оставлены как в 0.4.19. Для пяти Create/Create Nuclear passes шанс возвращён к значению до 5%-го уменьшения в 0.4.18. Все остальные глубинные кривые, clamps, Y bands, биомные условия, seeds и блоки замены сохранены. Ancient Debris — scripted single-block feature без sphere radius, его селекторы и 5% gate не менялись. Интеграция BetterNether намеренно исключена.
 
 ## Биомы и генерация мира — важно
 
@@ -79,24 +79,24 @@ Update 001 сохраняет историческое состояние на 2
 
 ## GitHub Actions
 
-- HEAD SHA: `54e19b7a936750ed4bfc90279a0652d930289468`.
-- Commit: [Reduce Big Globe ore vein sphere sizes](https://github.com/Mortylovelly/Fauna-/commit/54e19b7a936750ed4bfc90279a0652d930289468), 2026-12-02.
-- [Actions run 46911612128](https://github.com/Mortylovelly/Fauna-/actions/runs/46911612128): `completed / success` для exact HEAD.
-- Artifact `fix-build`, ID `15621411418`, присутствует и не истёк.
-- Собранный `Fix-0.4.19.jar`: 134,863 bytes; SHA-256 `6748dc2c234a6baea879fc591a689aa59c2e7788db1a3c892d9e10728e5a0a4e`.
-- Статика JAR: 336 ZIP entries, 298 JSON parsed, CRC OK, `fabric.mod.json` подтверждает `fix 0.4.19` и Minecraft `1.20.1`; 26 радиусов сферических ore features подтверждены в собранном JAR.
+- HEAD SHA: `333ba8c85d9bbf81aef7a96495912ab7fa00d8e1`.
+- Commit: [Fine-tune Big Globe ore chance and vein balance](https://github.com/Mortylovelly/Fauna-/commit/333ba8c85d9bbf81aef7a96495912ab7fa00d8e1), 2026-12-02.
+- [Actions run 46915893854](https://github.com/Mortylovelly/Fauna-/actions/runs/46915893854): `completed / success` для exact HEAD.
+- Artifact `fix-build`, ID `15624417919`, присутствует и не истёк.
+- Собранный `Fix-0.4.20.jar`: 134,851 bytes; SHA-256 `256dad32891e15517c06991f71e1d2a63dca8822553a1454c44c9169f20964ea`.
+- Статика JAR: 336 ZIP entries, 298 JSON parsed, CRC OK, `fabric.mod.json` подтверждает `fix 0.4.20` и Minecraft `1.20.1`; все 10 изменённых рудных конфигов с нужными шансами и радиусами подтверждены в собранном JAR.
 - Реальная генерация в свежих чанках ещё не проверена.
 
 ## Текущее состояние
 
 - Активная подтверждённая линия: Minecraft 1.20.1 Fabric, `main`.
-- Активная версия исходников Fix: 0.4.19.
-- Build 0.4.19 проходит на exact HEAD `54e19b7a`; Actions run 46911612128 завершился `success`, CI использует JDK 21 при Java 17 bytecode target.
+- Активная версия исходников Fix: 0.4.20.
+- Build 0.4.20 проходит на exact HEAD `333ba8c85d9b`; Actions run 46915893854 завершился `success`, CI использует JDK 21 при Java 17 bytecode target.
 - Текущий список сборки: 145 позиций, update 005; update 004 — исторический снимок из 95 позиций.
-- В 0.4.19 полный баланс spherical Big Globe ore features остаётся в ресурс-паке Fix. В 0.4.18 сохранено снижение шансов: coal/iron/copper/lapis −20%; diamond/redstone/gold и Create/Create Nuclear −5%. В 0.4.19 снижены только радиусы сферических жил в 26 feature-конфигах: 8 Overworld vanilla, 5 Create/Create Nuclear, 4 Nether gold/quartz, 2 Nether sulfur и 7 End-island ore features; End-island coal использует уже изменённый Overworld coal feature. Coal/iron и соответствующие island iron, а также diamond и island diamond уменьшены заметнее; остальные радиусы снижены немного. Datapack v23 не содержит ore overrides и используется только для не-рудных настроек мира.
+- В 0.4.20 полный баланс spherical Big Globe ore features остаётся в ресурс-паке Fix. Базовые снижения 0.4.18 и радиусы 0.4.19 сохранены. В 0.4.20 coal/iron chance curves стали ×0.82 вместо ×0.80; diamond — ×1.05 вместо ×0.95. Copper и redstone chance не менялись, их средние радиусы уменьшены соответственно с 2.6 до 2.5 и с 3.1 до 3.0; diamond radius увеличен с 1.6 до 1.7; coal/iron radii не менялись. Create Zinc, Nuclear Uranium, оба Lead passes и Autunite возвращены к chance до 5%-го уменьшения (соответственно 0.72; triangular profile ×0.72; 0.405 каждый; 0.0072). Другие 0.4.19 radii, включая Nether/End features, не менялись. Datapack v23 не содержит ore overrides и используется только для не-рудных настроек мира.
 - У руд, чьи шансы зависят от глубины ниже приблизительной поверхности, верхний cutoff остаётся plateau на последнем настроенном значении; глубина может доходить до всего диапазона Overworld (-160..1504), не обнуляя шанс после прежних 160–224 блоков.
 - Lapis по-прежнему ограничен океанами/реками, Emerald зависит от hilliness. Create Zinc / Create Nuclear ores сохраняют исходные абсолютные Y bands — это не тот же surface-depth cutoff.
-- Статическая проверка JAR 0.4.19 пройдена: 298 JSON документов корректны, ZIP CRC OK, пять mod ore feature IDs сохранены в additive ore tag, 26 радиусов сферических ore features подтверждены в собранном JAR. Проверка реального размера жил в новых чанках ещё требуется.
+- Статическая проверка JAR 0.4.20 пройдена: 298 JSON документов корректны, ZIP CRC OK, `fabric.mod.json` подтверждает Fix 0.4.20 и Minecraft 1.20.1, все десять изменённых конфигов проверены по chance/radius непосредственно внутри JAR. Проверка реальной плотности и формы жил в новых чанках ещё требуется.
 - Autunite deepslate replacement требует отдельной проверки/возможного дополнения.
 - Runtime-аудит update 003 нашёл проблемы в fauna-dedup и Faunify+C2ME; не считать их исправленными изменениями 0.4.13.
 - Для возвращения биомного алгоритма нужно сначала выбрать целевую feature-ветку вместе с владельцем.
@@ -112,6 +112,7 @@ Update 001 сохраняет историческое состояние на 2
 - [013 — Fix 0.4.17: исправление cutoff глубины руд под высокими горами](updates/013-fix-0.4.17-bigglobe-mountain-ore-depth-cutoff.md)
 - [014 — Fix 0.4.18: снижение частоты руд Big Globe и обзор собственных блоков](updates/014-fix-0.4.18-reduce-bigglobe-ore-chances.md)
 - [015 — Fix 0.4.19: уменьшение радиусов сферических рудных жил Big Globe](updates/015-fix-0.4.19-reduce-ore-sphere-radii.md)
+- [016 — Fix 0.4.20: небольшая коррекция частоты и радиусов руд](updates/016-fix-0.4.20-slight-ore-balance-adjustment.md)
 
 
 ## Отдельный Big Globe datapack — v16 от 30.11.2026 — ОТМЕНЁН
@@ -167,7 +168,7 @@ Update 001 сохраняет историческое состояние на 2
 
 ## Big Globe VanillaPlus v23 — non-ore world fixes only (01.12.2026)
 
-- v23 is rebuilt from v22 and intentionally contains no ore feature overrides, no Ancient Debris selector overrides and no Overworld ore-tag override. Ore frequency, vein size and custom ore registration are now handled exclusively by Fix 0.4.17.
+- v23 is rebuilt from v22 and intentionally contains no ore feature overrides, no Ancient Debris selector overrides and no Overworld ore-tag override. Ore frequency, vein size and custom ore registration are handled exclusively by the current Fix 0.4.20.
 - Retains the latest non-ore v22 settings: Overworld -160..1504, Nether 0..512, End -512..512; Big Globe preset/dimension traits, bedrock, caves/layers, surface lava-lake disable tag and underground water/lava pocket structure settings.
 - Archive: 16,286 bytes; 47 ZIP entries; 46 JSON/metadata documents parsed; ZIP CRC passed; no duplicate paths.
 - Exactly 20 ore-specific files were removed from v22: eight vanilla Overworld ore configs, five Create/Create Nuclear ore configs, four Nether gold/quartz features, two Ancient Debris selectors and the Overworld ores tag override. All non-ore game files remain byte-for-byte identical to v22; only README and pack metadata description were rewritten.
