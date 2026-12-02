@@ -91,7 +91,7 @@ Update 001 сохраняет историческое состояние на 2
 
 - Активная подтверждённая линия: Minecraft 1.20.1 Fabric, `main`.
 - Активная версия исходников Fix: 0.4.22.
-- Build 0.4.21 проходит на exact HEAD `d89e198c9dfe`; Actions run 46923662108 завершился `success`, CI использует JDK 21 при Java 17 bytecode target.
+- Build 0.4.22 проходит на exact HEAD `3a990174370e9b5b706fd71e9862c06107185ecc`; Actions run 46923662108 завершился `success`, CI использует JDK 21 при Java 17 bytecode target.
 - Текущий список сборки: 145 позиций, update 005; update 004 — исторический снимок из 95 позиций.
 - В 0.4.22 полный баланс spherical Big Globe ore features остаётся в ресурс-паке Fix. База 0.4.20 сохранена: coal/iron chance ×0.82, diamond ×1.15 в текущей конфигурации, Create/Create Nuclear chance restored. Lapis в Overworld теперь генерируется и под обычной сушей; ocean/river gate удалён. Начальный шанс для copper, Lapis, Emerald, Gold, Redstone и Diamond плавно нарастает в переходных диапазонах глубины, но старые базовые/максимальные шансы и верхние clamps сохранены. Overworld Redstone radius min/max/average 1.9/6.2/2.8 (было 2.0/6.5/3.0); End-island Redstone 2.3/7.2/3.2 (было 2.4/7.6/3.4). Lapis radius values from 0.4.21 remain unchanged. Datapack v23 не содержит ore overrides и используется только для не-рудных настроек мира.
 - У руд, чьи шансы зависят от глубины ниже приблизительной поверхности, верхний cutoff остаётся plateau на последнем настроенном значении; глубина может доходить до всего диапазона Overworld (-160..1504), не обнуляя шанс после прежних 160–224 блоков.
