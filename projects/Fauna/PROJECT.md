@@ -5,10 +5,10 @@
 - **Mod ID:** `fix`.
 - **Целевая линия:** Minecraft 1.20.1 / Fabric / Java 17 bytecode.
 - **Подтверждённая ветка:** `main`.
-- **Текущая версия исходников:** `0.4.21`.
-- **Последний HEAD:** [`d89e198c9dfe638f2792a48eff4001dc57ef4ac9`](https://github.com/Mortylovelly/Fauna-/commit/d89e198c9dfe638f2792a48eff4001dc57ef4ac9).
-- **Последний Actions build:** [run 46919259546](https://github.com/Mortylovelly/Fauna-/actions/runs/46919259546), `completed / success` для exact HEAD.
-- **Artifact:** `fix-build`, ID `15626068041`, не истёк на момент update 017.
+- **Текущая версия исходников:** `0.4.22`.
+- **Последний HEAD:** [`3a990174370e9b5b706fd71e9862c06107185ecc`](https://github.com/Mortylovelly/Fauna-/commit/3a990174370e9b5b706fd71e9862c06107185ecc).
+- **Последний Actions build:** [run 46923662108](https://github.com/Mortylovelly/Fauna-/actions/runs/46923662108), `completed / success` для exact HEAD.
+- **Artifact:** `fix-build`, ID `15630212042`, не истёк на момент update 017.
 - **Runtime:** компиляция и статическая проверка JAR подтверждены; генерация руд в новых чанках в игре/на сервере ещё не проверена.
 
 ## Среда сборки
@@ -34,7 +34,7 @@ Runtime/bytecode target остаётся Java 17, но CI запускает Gra
 - Регистрирует правила удаления отдельных дублирующих natural-spawn entries между fauna-модами; сами entity registrations, spawn eggs, ручной summon и уже существующие сущности не удаляются.
 - Содержит targeted compatibility loot-table data для YUNG's Cave Biomes / Cave Biomes Delight.
 - Логирует наличие ряда модов модпака для диагностики.
-- В версии 0.4.21 встроенный ALWAYS_ENABLED resource pack `compat_fixes` содержит overrides 8 ванильных Overworld-руд, 5 проходов Create/Create Nuclear, 4 Nether gold/quartz, 2 Nether sulfur, 7 End-island руд и 2 селектора Ancient Debris. Ore-тег `bigglobe:overworld/ores` остаётся additive (`replace:false`), vanilla список не удаляется. В 0.4.17 исправлен cutoff глубины; в 0.4.18 снижены шансы coal/iron/copper/lapis ×0.80, diamond/redstone/gold ×0.95, Create/Create Nuclear ×0.95. В 0.4.19 изменены радиусы сферических жил. В 0.4.20 coal/iron chance повышен до ×0.82, diamond — до ×1.05; Create/Create Nuclear вернулись к прежнему шанс-профилю. В 0.4.21 diamond chance повышен до ×1.15 (max 0.0688275); Overworld Lapis radius уменьшен до 2.0/5.5/3.0, End-island Lapis — до 2.4/6.2/3.3 (min/max/average). Lapis chance, ocean/river eligibility, depths, остальные радиусы и все прочие chance scripts не менялись. Ancient Debris — scripted single-block feature без sphere radius, его селекторы и 5% gate не менялись. Интеграция BetterNether намеренно исключена.
+- В версии 0.4.22 встроенный ALWAYS_ENABLED resource pack `compat_fixes` содержит overrides 8 ванильных Overworld-руд, 5 проходов Create/Create Nuclear, 4 Nether gold/quartz, 2 Nether sulfur, 7 End-island руд и 2 селектора Ancient Debris. Ore-тег `bigglobe:overworld/ores` остаётся additive (`replace:false`), vanilla список не удаляется. Исторический баланс: в 0.4.17 исправлен верхний cutoff глубины; в 0.4.18 снижены шансы; в 0.4.19 изменены радиусы; в 0.4.20 coal/iron chance повышен до ×0.82 и diamond — до ×1.05; в 0.4.21 diamond повышен до ×1.15, Lapis-сферы уменьшены в Overworld и End. В 0.4.22 Overworld Lapis больше не ограничен океанами/реками, его шанс плавно растёт от глубины 0 до прежнего базового значения на глубине 32; верхний plateau 160 и максимум 0.08208 сохранены. Для copper добавлен fade-in 0–16 блоков; для Lapis/Emerald 0–32; для gold/redstone 32–64; для diamond 64–96. Исходные шансы на прежних порогах и глубже, максимальные значения и верхние clamps сохранены. Emerald по-прежнему умножается на `hilliness`. Overworld Redstone radius снижен до 1.9/6.2/2.8, End-island Redstone — до 2.3/7.2/3.2 (min/max/average). Lapis sphere radii из 0.4.21 сохранены. Ancient Debris — scripted single-block feature без sphere radius, его селекторы и 5% gate не менялись. Интеграция BetterNether намеренно исключена.
 
 ## Биомы и генерация мира — важно
 
@@ -79,24 +79,24 @@ Update 001 сохраняет историческое состояние на 2
 
 ## GitHub Actions
 
-- HEAD SHA: `d89e198c9dfe638f2792a48eff4001dc57ef4ac9`.
-- Commit: [Increase diamond chance and shrink Lapis spheres](https://github.com/Mortylovelly/Fauna-/commit/d89e198c9dfe638f2792a48eff4001dc57ef4ac9), 2026-12-02.
-- [Actions run 46919259546](https://github.com/Mortylovelly/Fauna-/actions/runs/46919259546): `completed / success` для exact HEAD.
-- Artifact `fix-build`, ID `15626068041`, присутствует и не истёк.
-- Собранный `Fix-0.4.21.jar`: 134,849 bytes; SHA-256 `9ba4b293fa33051893073c1ca9edffafe6cabf83e4bcd76412958c03887837ed`.
-- Статика JAR: 336 ZIP entries, 298 JSON parsed, CRC OK, `fabric.mod.json` подтверждает `fix 0.4.21` и Minecraft `1.20.1`; diamond chance и оба Lapis radius-конфига проверены непосредственно внутри JAR.
+- HEAD SHA: `3a990174370e9b5b706fd71e9862c06107185ecc`.
+- Commit: [Increase diamond chance and shrink Lapis spheres](https://github.com/Mortylovelly/Fauna-/commit/3a990174370e9b5b706fd71e9862c06107185ecc), 2026-12-02.
+- [Actions run 46923662108](https://github.com/Mortylovelly/Fauna-/actions/runs/46923662108): `completed / success` для exact HEAD.
+- Artifact `fix-build`, ID `15630212042`, присутствует и не истёк.
+- Собранный `Fix-0.4.22.jar`: 134,878 bytes; SHA-256 `9fac87f3815e479e814957d231d4ac386fe55d3ba2d158041a56e425872b1c31`.
+- Статика JAR: 336 ZIP entries, 298 JSON parsed, CRC OK, `fabric.mod.json` подтверждает `fix 0.4.22` и Minecraft `1.20.1`; diamond chance и оба Lapis radius-конфига проверены непосредственно внутри JAR.
 - Реальная генерация в свежих чанках ещё не проверена.
 
 ## Текущее состояние
 
 - Активная подтверждённая линия: Minecraft 1.20.1 Fabric, `main`.
-- Активная версия исходников Fix: 0.4.21.
-- Build 0.4.21 проходит на exact HEAD `d89e198c9dfe`; Actions run 46919259546 завершился `success`, CI использует JDK 21 при Java 17 bytecode target.
+- Активная версия исходников Fix: 0.4.22.
+- Build 0.4.21 проходит на exact HEAD `d89e198c9dfe`; Actions run 46923662108 завершился `success`, CI использует JDK 21 при Java 17 bytecode target.
 - Текущий список сборки: 145 позиций, update 005; update 004 — исторический снимок из 95 позиций.
-- В 0.4.21 полный баланс spherical Big Globe ore features остаётся в ресурс-паке Fix. База 0.4.20 сохранена: coal/iron chance ×0.82, diamond ×1.05, Create/Create Nuclear chance restored. В 0.4.21 diamond chance ×1.15 (max 0.0688275); Overworld Lapis sphere radius min/max/average 2.0/5.5/3.0 (было 2.4/6.7/3.6), End-island Lapis 2.4/6.2/3.3 (было 2.9/7.6/3.9). Lapis chance и ocean/river/sky-island eligibility не тронуты; другие ores, radius и chance unchanged. Datapack v23 не содержит ore overrides и используется только для не-рудных настроек мира.
+- В 0.4.22 полный баланс spherical Big Globe ore features остаётся в ресурс-паке Fix. База 0.4.20 сохранена: coal/iron chance ×0.82, diamond ×1.15 в текущей конфигурации, Create/Create Nuclear chance restored. Lapis в Overworld теперь генерируется и под обычной сушей; ocean/river gate удалён. Начальный шанс для copper, Lapis, Emerald, Gold, Redstone и Diamond плавно нарастает в переходных диапазонах глубины, но старые базовые/максимальные шансы и верхние clamps сохранены. Overworld Redstone radius min/max/average 1.9/6.2/2.8 (было 2.0/6.5/3.0); End-island Redstone 2.3/7.2/3.2 (было 2.4/7.6/3.4). Lapis radius values from 0.4.21 remain unchanged. Datapack v23 не содержит ore overrides и используется только для не-рудных настроек мира.
 - У руд, чьи шансы зависят от глубины ниже приблизительной поверхности, верхний cutoff остаётся plateau на последнем настроенном значении; глубина может доходить до всего диапазона Overworld (-160..1504), не обнуляя шанс после прежних 160–224 блоков.
-- Lapis по-прежнему ограничен океанами/реками, Emerald зависит от hilliness. Create Zinc / Create Nuclear ores сохраняют исходные абсолютные Y bands — это не тот же surface-depth cutoff.
-- Статическая проверка JAR 0.4.21 пройдена: 298 JSON документов корректны, ZIP CRC OK, `fabric.mod.json` подтверждает Fix 0.4.21 и Minecraft 1.20.1; diamond chance и два Lapis sphere radius конфига проверены внутри JAR. Реальная плотность жил в новых чанках ещё требует проверки.
+- Overworld Lapis больше не ограничен океанами/реками; End-island Lapis сохраняет собственную surface/skyland eligibility. Emerald по-прежнему зависит от hilliness. Create Zinc / Create Nuclear ores сохраняют исходные абсолютные Y bands — это не тот же surface-depth cutoff.
+- Статическая проверка JAR 0.4.22 пройдена: 336 ZIP entries, 298 JSON документов без ошибок, ZIP CRC OK, `fabric.mod.json` подтверждает Fix 0.4.22 и Minecraft 1.20.1; Lapis, пять плавных depth ramps и оба Redstone radius конфига проверены внутри JAR. Реальная плотность жил в новых чанках ещё требует проверки.
 - Autunite deepslate replacement требует отдельной проверки/возможного дополнения.
 - Runtime-аудит update 003 нашёл проблемы в fauna-dedup и Faunify+C2ME; не считать их исправленными изменениями 0.4.13.
 - Для возвращения биомного алгоритма нужно сначала выбрать целевую feature-ветку вместе с владельцем.
@@ -114,6 +114,7 @@ Update 001 сохраняет историческое состояние на 2
 - [015 — Fix 0.4.19: уменьшение радиусов сферических рудных жил Big Globe](updates/015-fix-0.4.19-reduce-ore-sphere-radii.md)
 - [016 — Fix 0.4.20: небольшая коррекция частоты и радиусов руд](updates/016-fix-0.4.20-slight-ore-balance-adjustment.md)
 - [017 — Fix 0.4.21: повышение шанса алмазов и уменьшение сфер лазурита](updates/017-fix-0.4.21-diamond-chance-lapis-sphere-size.md)
+- [018 — Fix 0.4.22: исправление резких границ генерации руд и уменьшение сфер редстоуна](updates/018-fix-0.4.22-ore-chance-boundaries-redstone-radius.md)
 
 
 ## Отдельный Big Globe datapack — v16 от 30.11.2026 — ОТМЕНЁН
