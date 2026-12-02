@@ -18,5 +18,6 @@
 11. [011 — Big Globe VanillaPlus v21: снижение руд Overworld, кварца/золота в Незере и баланс Ancient Debris](011-bigglobe-datapack-v21-overworld-ores-nether-quartz-gold-debris.md)
 12. [012 — Fix 0.4.16: перенос баланса руд в мод и Big Globe v23 без ore overrides](012-fix-0.4.16-ore-migration-and-bigglobe-v23-nonore-datapack.md)
 13. [013 — Fix 0.4.17: исправление cutoff глубины руд под высокими горами](013-fix-0.4.17-bigglobe-mountain-ore-depth-cutoff.md)
+14. [014 — Fix 0.4.18: снижение частоты руд Big Globe и обзор собственных блоков](014-fix-0.4.18-reduce-bigglobe-ore-chances.md)
 
-Следующий номер: `014`. История дополняется новыми записями; предыдущие записи не переписывать задним числом.
+Следующий номер: `015`. История дополняется новыми записями; предыдущие записи не переписывать задним числом.
