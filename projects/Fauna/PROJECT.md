@@ -5,10 +5,10 @@
 - **Mod ID:** `fix`.
 - **Целевая линия:** Minecraft 1.20.1 / Fabric / Java 17 bytecode.
 - **Подтверждённая ветка:** `main`.
-- **Текущая версия исходников:** `0.4.23`.
-- **Последний HEAD:** [`f212541906136775cd46b90699f3111515a271bb`](https://github.com/Mortylovelly/Fauna-/commit/f212541906136775cd46b90699f3111515a271bb).
-- **Последний подтверждённый Actions build:** [run 46923662108](https://github.com/Mortylovelly/Fauna-/actions/runs/46923662108), `completed / success` для Fix 0.4.22; для HEAD 0.4.23 новый Actions run не появился.
-- **Последний CI Artifact:** `fix-build`, ID `15630212042` — успешная сборка Fix 0.4.22, использованная как база для resource-only обновления 0.4.23.
+- **Текущая версия исходников:** `0.4.24`.
+- **Последний HEAD:** [`c344ce88385aa954e5376e16492e4dfae32b6305`](https://github.com/Mortylovelly/Fauna-/commit/c344ce88385aa954e5376e16492e4dfae32b6305).
+- **Последний подтверждённый Actions build:** [run 46926718096](https://github.com/Mortylovelly/Fauna-/actions/runs/46926718096), `completed / success` для exact HEAD Fix 0.4.23; для HEAD 0.4.24 новый Actions run пока не появился.
+- **Последний CI Artifact:** `fix-build`, ID `15631830297` — успешная сборка Fix 0.4.23; использована как база для resource-only обновления 0.4.24.
 - **Runtime:** компиляция и статическая проверка JAR подтверждены; генерация руд в новых чанках в игре/на сервере ещё не проверена.
 
 ## Среда сборки
@@ -23,7 +23,7 @@
 | Gradle в workflow | 9.5.0 |
 | JDK в workflow | 21 |
 | Java source/target/release | 17 |
-| mod_version | 0.4.23 |
+| mod_version | 0.4.24 |
 
 Runtime/bytecode target остаётся Java 17, но CI запускает Gradle/Loom на JDK 21.
 
@@ -34,7 +34,7 @@ Runtime/bytecode target остаётся Java 17, но CI запускает Gra
 - Регистрирует правила удаления отдельных дублирующих natural-spawn entries между fauna-модами; сами entity registrations, spawn eggs, ручной summon и уже существующие сущности не удаляются.
 - Содержит targeted compatibility loot-table data для YUNG's Cave Biomes / Cave Biomes Delight.
 - Логирует наличие ряда модов модпака для диагностики.
-- В версии 0.4.23 встроенный ALWAYS_ENABLED resource pack `compat_fixes` по-прежнему содержит overrides 8 ванильных Overworld-руд, 5 проходов Create/Create Nuclear, 4 Nether gold/quartz, 2 Nether sulfur, 7 End-island руд и 2 селектора Ancient Debris. Ore-тег `bigglobe:overworld/ores` остаётся additive (`replace:false`), vanilla список не удаляется. Исторический баланс: в 0.4.17 исправлен верхний cutoff глубины; в 0.4.18 снижены шансы; в 0.4.19 изменены радиусы; в 0.4.20 coal/iron chance повышен до ×0.82 и diamond — до ×1.05; в 0.4.21 diamond повышен до ×1.15, Lapis-сферы уменьшены; в 0.4.22 добавлены плавные fade-in для порогов глубины и временно снято ограничение Overworld Lapis по океанам/рекам. В 0.4.23 это ограничение Lapis восстановлено, но fade-in 0–32 и множитель ×0.80 сохранены; радиус Overworld Lapis остаётся 2.0/5.5/3.0. Алмазы переведены с локальной глубины на абсолютную Y-кривую: шанс начинается с нуля на Y=-70, плавно нарастает через Y=-86 и увеличивается до максимума 0.0688275 у нижней границы Y=-150; отдельная sky-island diamond feature также ограничена Y<=-70. Create Nuclear Uranium перенесён с прежнего диапазона вокруг Y=0 в диапазон -150..-70, с плавным треугольным профилем и максимумом 0.72 в Y=-130..-90. Остальные ore chance curves, радиусы, биомы и высоты мира не менялись. Emerald по-прежнему умножается на `hilliness`; Overworld Redstone radius 1.9/6.2/2.8, End-island Redstone 2.3/7.2/3.2. Ancient Debris — scripted single-block feature без sphere radius, его селекторы и 5% gate не менялись. Интеграция BetterNether намеренно исключена.
+- В версии 0.4.24 встроенный ALWAYS_ENABLED resource pack `compat_fixes` по-прежнему содержит overrides 8 ванильных Overworld-руд, 5 проходов Create/Create Nuclear, 4 Nether gold/quartz, 2 Nether sulfur, 7 End-island руд и 2 селектора Ancient Debris. Ore-тег `bigglobe:overworld/ores` остаётся additive (`replace:false`), vanilla список не удаляется. Исторический баланс: в 0.4.17 исправлен верхний cutoff глубины; в 0.4.18 снижены шансы; в 0.4.19 изменены радиусы; в 0.4.20 coal/iron chance повышен до ×0.82 и diamond — до ×1.05; в 0.4.21 diamond повышен до ×1.15, Lapis-сферы уменьшены; в 0.4.22 добавлены плавные fade-in для порогов глубины и временно снято ограничение Overworld Lapis по океанам/рекам. В 0.4.23 это ограничение Lapis восстановлено, но fade-in 0–32 и множитель ×0.80 сохранены; радиус Overworld Lapis остаётся 2.0/5.5/3.0. Алмазы переведены с локальной глубины на абсолютную Y-кривую: шанс начинается с нуля на Y=-70, плавно нарастает через Y=-86 и увеличивается до максимума 0.0688275 у нижней границы Y=-150; отдельная sky-island diamond feature также ограничена Y<=-70. Create Nuclear Uranium перенесён в диапазон -150..-70 с плавным треугольным профилем и максимумом 0.72 на Y=-130..-90. В 0.4.24 для Ancient Debris обычный full-height random-Y selector сохраняет шанс 5%, а отдельный under-lava selector снижен до 0.05%, чтобы не переуплотнять нижние уровни при более коротком диапазоне Y. Остальные ore chance curves, радиусы, биомы и высоты мира не менялись. Emerald по-прежнему умножается на `hilliness`; Overworld Redstone radius 1.9/6.2/2.8, End-island Redstone 2.3/7.2/3.2. Интеграция BetterNether намеренно исключена.
 
 ## Биомы и генерация мира — важно
 
@@ -79,24 +79,24 @@ Update 001 сохраняет историческое состояние на 2
 
 ## GitHub Actions
 
-- HEAD SHA: `3a990174370e9b5b706fd71e9862c06107185ecc`.
-- Commit: [Restrict diamonds and uranium to deep Y, restore Lapis locations](https://github.com/Mortylovelly/Fauna-/commit/f212541906136775cd46b90699f3111515a271bb), 2026-12-02.
-- [Actions run 46923662108](https://github.com/Mortylovelly/Fauna-/actions/runs/46923662108): `completed / success` для exact HEAD.
-- Artifact `fix-build`, ID `15630212042`, присутствует и не истёк.
-- Собранный `Fix-0.4.22.jar`: 134,878 bytes; SHA-256 `9fac87f3815e479e814957d231d4ac386fe55d3ba2d158041a56e425872b1c31`.
-- Статика JAR: 336 ZIP entries, 298 JSON parsed, CRC OK, `fabric.mod.json` подтверждает `fix 0.4.22` и Minecraft `1.20.1`; diamond chance и оба Lapis radius-конфига проверены непосредственно внутри JAR.
-- Реальная генерация в свежих чанках ещё не проверена.
+- HEAD SHA: `c344ce88385aa954e5376e16492e4dfae32b6305`.
+- Commit: [Reduce Nether under-lava Ancient Debris attempts](https://github.com/Mortylovelly/Fauna-/commit/c344ce88385aa954e5376e16492e4dfae32b6305), 2026-12-02.
+- Последний подтверждённый build: [Actions run 46926718096](https://github.com/Mortylovelly/Fauna-/actions/runs/46926718096), `completed / success` для exact source commit 0.4.23 (`f212541906136775cd46b90699f3111515a271bb`).
+- Artifact `fix-build`, ID `15631830297`, содержит production `Fix.jar` 134,940 bytes; SHA-256 `0c2e0c9c022c0ed229a1a905e5991e0be75956050ab25805d2462651c7b4057d`.
+- Для source HEAD 0.4.24 Actions run пока не найден; `Fix-0.4.24.jar` подготовлен как resource-only patch от точного CI artifact 0.4.23. В JAR заменены только under-lava Ancient Debris JSON и `fabric.mod.json` version.
+- Статическая проверка 0.4.24: 336 ZIP entries, 298 JSON parsed, ZIP CRC OK, `fabric.mod.json` подтверждает `fix 0.4.24` и Minecraft `1.20.1`; обычный selector gate 5%, under-lava gate 0.05%.
+- Реальная плотность Ancient Debris в новых чанках ещё не проверена.
 
 ## Текущее состояние
 
 - Активная подтверждённая линия: Minecraft 1.20.1 Fabric, `main`.
-- Активная версия исходников Fix: 0.4.23.
-- Build 0.4.22 проходит на exact HEAD `3a990174370e9b5b706fd71e9862c06107185ecc`; Actions run 46923662108 завершился `success`, CI использует JDK 21 при Java 17 bytecode target.
+- Активная версия исходников Fix: 0.4.24.
+- Последний успешный CI build — Fix 0.4.23 на exact HEAD `f212541906136775cd46b90699f3111515a271bb`; Actions run 46926718096 завершился `success`, CI использует JDK 21 при Java 17 bytecode target. Для текущего HEAD 0.4.24 run пока не найден.
 - Текущий список сборки: 145 позиций, update 005; update 004 — исторический снимок из 95 позиций.
-- В 0.4.23 полный баланс spherical Big Globe ore features остаётся в ресурс-паке Fix. База 0.4.20 сохранена: coal/iron chance ×0.82, diamond ×1.15, Create/Create Nuclear chance restored, кроме нового Y-профиля урана. Lapis в Overworld снова ограничен океанским дном и реками; плавный fade-in 0–32, множитель ×0.80 и radius 2.0/5.5/3.0 сохранены. Алмазы Overworld используют абсолютную высоту: нулевой шанс выше Y=-70, плавный вход -70..-86, рост до максимума 0.0688275 к Y=-150; отдельный sky-island diamond feature также не генерирует выше Y=-70. Uranium получает плавный треугольный профиль от Y=-150 до -70 с максимумом 0.72 на Y=-130..-90. Остальные руды, биомы, высоты мира и datapack v23 не изменялись.
+- В 0.4.24 полный баланс spherical Big Globe ore features остаётся в ресурс-паке Fix. База 0.4.20 сохранена: coal/iron chance ×0.82, diamond ×1.15, Create/Create Nuclear chance restored, кроме нового Y-профиля урана. Lapis в Overworld снова ограничен океанским дном и реками; плавный fade-in 0–32, множитель ×0.80 и radius 2.0/5.5/3.0 сохранены. Алмазы Overworld используют абсолютную высоту: нулевой шанс выше Y=-70, плавный вход -70..-86, рост до максимума 0.0688275 к Y=-150; отдельный sky-island diamond feature также не генерирует выше Y=-70. Uranium получает плавный треугольный профиль от Y=-150 до -70 с максимумом 0.72 на Y=-130..-90. Ancient Debris: full-height random-Y selector остаётся 5%; короткий under-lava selector имеет chance 0.05% вместо 5%, его исходные границы и форма распределения сохранены. Остальные руды, биомы, высоты мира и datapack v23 не изменялись.
 - Для руд, чьи шансы по-прежнему зависят от глубины ниже приблизительной поверхности, верхний cutoff остаётся plateau на последнем настроенном значении. Diamond — отдельное исключение с абсолютной Y-кривой -70..-150.
 - В промежуточной версии 0.4.22 Overworld Lapis был разрешён и под обычной сушей; в 0.4.23 исходное ocean/river-only условие восстановлено, fade-in глубины 0–32 сохранён. End-island Lapis сохраняет собственную surface/skyland eligibility. Emerald по-прежнему зависит от hilliness. Create Zinc, Lead и Autunite сохраняют исходные абсолютные Y bands; Uranium в 0.4.23 перенесён в Y=-150..-70.
-- Fix 0.4.23 JAR подготовлен из успешного CI-artifact 0.4.22: заменены только четыре JSON worldgen-ресурса и версия в `fabric.mod.json`; 336 ZIP entries, 298 JSON документов без ошибок, ZIP CRC OK, metadata подтверждает Fix 0.4.23 для Minecraft 1.20.1. SHA-256 `156dc995fcdcb1eb933df7392b513d764e500d45b90353163e64cbe0ee7a5d5e`. Новый Actions run для 0.4.23 не появился, поэтому полноценную Gradle CI-сборку считать неподтверждённой. Реальная генерация в игре/на сервере ещё не проверена.
+- Первый выданный JAR Fix 0.4.23 был resource-only патчем успешного CI artifact 0.4.22: 129,571 bytes, SHA-256 `156dc995fcdcb1eb933df7392b513d764e500d45b90353163e64cbe0ee7a5d5e`. Позднее GitHub Actions подтвердил точный source commit 0.4.23: run 46926718096, artifact 15631830297; его production Fix.jar — 134,940 bytes, SHA-256 `0c2e0c9c022c0ed229a1a905e5991e0be75956050ab25805d2462651c7b4057d`. Fix 0.4.24 patched от этого exact CI JAR, без Java-изменений: 336 ZIP entries, 298 JSON parsed, CRC OK, только два распакованных файла отличаются (under-lava Ancient Debris JSON и `fabric.mod.json`). Реальная генерация в игре/на сервере ещё не проверена.
 - Autunite deepslate replacement требует отдельной проверки/возможного дополнения.
 - Runtime-аудит update 003 нашёл проблемы в fauna-dedup и Faunify+C2ME; не считать их исправленными изменениями 0.4.13.
 - Для возвращения биомного алгоритма нужно сначала выбрать целевую feature-ветку вместе с владельцем.
@@ -203,3 +203,12 @@ Update 001 сохраняет историческое состояние на 2
 - Overworld Lapis is restricted again to ocean floors and rivers. Smooth fade-in 0..32 local depth, ×0.80 and radius 2.0/5.5/3.0 retained.
 - Artifact Fix-0.4.23.jar: 129,571 bytes; SHA-256 156dc995fcdcb1eb933df7392b513d764e500d45b90353163e64cbe0ee7a5d5e.
 - Artifact provenance: resource-only patch of the successful 0.4.22 CI JAR. No Java bytecode changed. There is no confirmed Actions build for 0.4.23; static ZIP/JSON/metadata checks passed. In-game worldgen remains unverified.
+
+
+## Fix 0.4.24 — Nether Ancient Debris balance
+
+- Source HEAD: [c344ce88385aa954e5376e16492e4dfae32b6305](https://github.com/Mortylovelly/Fauna-/commit/c344ce88385aa954e5376e16492e4dfae32b6305).
+- The full-height random-Y selector stays at `random.nextBoolean(0.05I)` (5%). Only `ancient_debris_under_lava.json` changes to `random.nextBoolean(0.0005I)` (0.05%). Its min-of-two-random Y sampling, `lava_y` upper bound, validity check and placement feature are unchanged.
+- Big Globe 5.3.2 lava-level source values are 64 for normal Nether bubbles and 128 for Inferno bubbles. With the user's 0..512 Nether height, the short under-lava range produces about 4–8% additional selector attempt density at minY relative to the unchanged full-height selector, based on the min-of-two-uniform distribution formula; this is an estimate, not an in-game measurement.
+- JAR `Fix-0.4.24.jar`: 129,573 bytes; SHA-256 `6e834d3242fadc23dc917f54391c27fb3fd8bade809e1ac072765bc366a1a4d5`.
+- JAR provenance: resource-only patch of the successful 0.4.23 CI artifact (run 46926718096 / artifact 15631830297). Static validation passed: 336 ZIP entries, 298 JSON files parse, ZIP CRC OK, Minecraft 1.20.1 and mod version 0.4.24 confirmed. Full 0.4.24 Gradle CI build not yet confirmed. Runtime generation is unverified.
