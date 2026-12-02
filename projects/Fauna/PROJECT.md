@@ -80,7 +80,7 @@ Update 001 сохраняет историческое состояние на 2
 ## GitHub Actions
 
 - HEAD SHA: `3a990174370e9b5b706fd71e9862c06107185ecc`.
-- Commit: [Increase diamond chance and shrink Lapis spheres](https://github.com/Mortylovelly/Fauna-/commit/3a990174370e9b5b706fd71e9862c06107185ecc), 2026-12-02.
+- Commit: [Restrict diamonds and uranium to deep Y, restore Lapis locations](https://github.com/Mortylovelly/Fauna-/commit/f212541906136775cd46b90699f3111515a271bb), 2026-12-02.
 - [Actions run 46923662108](https://github.com/Mortylovelly/Fauna-/actions/runs/46923662108): `completed / success` для exact HEAD.
 - Artifact `fix-build`, ID `15630212042`, присутствует и не истёк.
 - Собранный `Fix-0.4.22.jar`: 134,878 bytes; SHA-256 `9fac87f3815e479e814957d231d4ac386fe55d3ba2d158041a56e425872b1c31`.
@@ -95,7 +95,7 @@ Update 001 сохраняет историческое состояние на 2
 - Текущий список сборки: 145 позиций, update 005; update 004 — исторический снимок из 95 позиций.
 - В 0.4.23 полный баланс spherical Big Globe ore features остаётся в ресурс-паке Fix. База 0.4.20 сохранена: coal/iron chance ×0.82, diamond ×1.15, Create/Create Nuclear chance restored, кроме нового Y-профиля урана. Lapis в Overworld снова ограничен океанским дном и реками; плавный fade-in 0–32, множитель ×0.80 и radius 2.0/5.5/3.0 сохранены. Алмазы Overworld используют абсолютную высоту: нулевой шанс выше Y=-70, плавный вход -70..-86, рост до максимума 0.0688275 к Y=-150; отдельный sky-island diamond feature также не генерирует выше Y=-70. Uranium получает плавный треугольный профиль от Y=-150 до -70 с максимумом 0.72 на Y=-130..-90. Остальные руды, биомы, высоты мира и datapack v23 не изменялись.
 - Для руд, чьи шансы по-прежнему зависят от глубины ниже приблизительной поверхности, верхний cutoff остаётся plateau на последнем настроенном значении. Diamond — отдельное исключение с абсолютной Y-кривой -70..-150.
-- Overworld Lapis больше не ограничен океанами/реками; End-island Lapis сохраняет собственную surface/skyland eligibility. Emerald по-прежнему зависит от hilliness. Create Zinc / Create Nuclear ores сохраняют исходные абсолютные Y bands — это не тот же surface-depth cutoff.
+- В промежуточной версии 0.4.22 Overworld Lapis был разрешён и под обычной сушей; в 0.4.23 исходное ocean/river-only условие восстановлено, fade-in глубины 0–32 сохранён. End-island Lapis сохраняет собственную surface/skyland eligibility. Emerald по-прежнему зависит от hilliness. Create Zinc, Lead и Autunite сохраняют исходные абсолютные Y bands; Uranium в 0.4.23 перенесён в Y=-150..-70.
 - Fix 0.4.23 JAR подготовлен из успешного CI-artifact 0.4.22: заменены только четыре JSON worldgen-ресурса и версия в `fabric.mod.json`; 336 ZIP entries, 298 JSON документов без ошибок, ZIP CRC OK, metadata подтверждает Fix 0.4.23 для Minecraft 1.20.1. SHA-256 `156dc995fcdcb1eb933df7392b513d764e500d45b90353163e64cbe0ee7a5d5e`. Новый Actions run для 0.4.23 не появился, поэтому полноценную Gradle CI-сборку считать неподтверждённой. Реальная генерация в игре/на сервере ещё не проверена.
 - Autunite deepslate replacement требует отдельной проверки/возможного дополнения.
 - Runtime-аудит update 003 нашёл проблемы в fauna-dedup и Faunify+C2ME; не считать их исправленными изменениями 0.4.13.
